@@ -173,13 +173,13 @@
   <article>
     <p>I pay for more investing research than I can read, and than I should. A handful of independent writers I trust, each with a daily member chat that never stops, articles that arrive without warning, and one Asian-equities publication with its own busy group. The value was real and I was wasting it; the edge I was paying for went on the chore of keeping up, and the one line that mattered always seemed to get said at 2am in a thread I'd already scrolled past.</p>
 
-    <p>So the objective was narrow and a little greedy: distilled, trustworthy investment signal from a select set of sources I already trust, with the noise removed and the conviction kept. It gives no stock tips and no recommendations; it's a daily read of what these specific voices are converging on, how strongly they mean it, and who's buying what. Replace the unwinnable habit of reading everything with a system that reads everything and hands me the shortlist.</p>
+    <p>So the objective was narrow and a little greedy: distilled, trustworthy investment signal from a select set of sources I already trust, with the noise removed and the conviction kept. What I wanted was a daily read of what these specific voices are converging on, how strongly they mean it, and what they're buying. Replace the unwinnable habit of reading everything with a system that reads everything and hands me the shortlist.</p>
 
     <p>I'm not a developer. I'm a market researcher by trade; turning messy human signal into something a business can act on is most of what this is. It got built across about five weeks of mornings and late nights, with Claude doing the building and me doing the deciding; I prompted, judged, caught what was off, and waited, and Claude did the typing and most of the figuring-out. This is the real record of that, dates and dead-ends included, because the deciding was the actual work and I think it's worth showing.</p>
 
     <div class="aside">
       <span class="tag">How to read this</span>
-      It's a journal, in date order. The architecture diagrams are here, and so are the days I was confidently wrong. The interesting parts were almost never the code.
+      It's a journal. The architecture diagrams are here, and so are the days I was confidently wrong. The interesting parts were almost never the code.
     </div>
 
     <h2 style="margin-top:8px">The shape, before the story</h2>
@@ -222,7 +222,7 @@
     <div class="datechip"><span class="d">7 May</span><span class="wk">Thursday · week 1 · day 1</span></div>
     <h2>Reading the firehose</h2>
     <p>The first thing to solve isn't intelligence, it's plumbing; you can't analyse what you can't reach. Day one was a scraper that pulls posts and comments out of a paid chat into a local database. Boring, and the right place to start, because everything downstream is only as good as what lands here.</p>
-    <p>The first lesson arrived almost immediately and it was about people: about half the people in a chat have no public profile, so you can know <em>what</em> was said and never <em>who</em> said it. I burned a while trying to resolve identities before accepting that the gap was permanent. A recurring theme started here; a lot of the work is learning what the data refuses to give you, and designing around the refusal.</p>
+    <p>The first lesson arrived almost immediately and it was about people: about half the people in a chat have no public profile, so you can know <em>what</em> was said and never <em>who</em> said it. I burned a while trying to resolve identities before accepting that the gap was in the data itself. A recurring theme started here; a lot of the work is learning what the data refuses to give you, and designing around the refusal.</p>
   </div>
 
   <div class="entry">
@@ -256,7 +256,7 @@
   <div class="entry">
     <div class="datechip"><span class="d">14–17 May</span><span class="wk">week 2</span></div>
     <h2>Choosing the cheap brain on purpose</h2>
-    <p>Reading every message with a frontier model would be lovely and would also cost a fortune. So I ran a bake-off; the same few-shot examples against a flagship model and a much cheaper one, graded by hand. The cheap one agreed with the expensive one about ninety-odd percent of the time, at a small fraction of the cost, and its failures leaned the safe way; it under-read rather than hallucinated. Easy call. The expensive model gets saved for the single thing a human reads each day; the morning synthesis. Everything else, the millions of tiny reads, runs cheap.</p>
+    <p>Reading every message with a frontier model would be lovely and would also cost many times more. So I ran a bake-off; the same few-shot examples against a flagship model and a much cheaper one, graded by hand. The cheap one agreed with the expensive one about ninety-odd percent of the time, at a small fraction of the cost, and its failures leaned the safe way; it under-read rather than hallucinated. Easy call. The expensive model gets saved for the single thing a human reads each day; the morning synthesis. Everything else, the millions of tiny reads, runs cheap.</p>
     <div class="figure plain">
       <div class="diagram" role="img" aria-label="A cheap model does the millions of small reads; an expensive model is reserved for the one daily synthesis a human reads.">
         <div class="cols">
@@ -379,11 +379,11 @@
   <div class="entry" style="border-top:0">
     <h2>What AI did, and what it didn&rsquo;t</h2>
     <p>Claude wrote almost all of the code, which is the least interesting thing about the whole project. What Claude could not do was decide what counted. It had no opinion on whether a wry one-liner was a real short or a joke, on how much to trust the crowd against the writer, on when "this aged well" is a position and when it's a postcard. It would happily extract a signal from a shrug if I let it. Every threshold in the thing is a judgement I had to make and then defend against the system's own eagerness to find meaning everywhere.</p>
-    <p>So the division of labour was clean and a little surprising: Claude could try things almost for free, and my job was reacting; this is noise, that's real, you're over-reading, you're attributing the wrong person, miss it rather than fake it. That loop was the work, and the fumbles in this journal are part of it. Building with AI still meant mistakes. They were cheaper and came faster, and Claude could say the obvious thing back to me, and I to Claude, when one of us had talked both of us somewhere silly.</p>
+    <p>So the division of labour was clean and a little surprising: Claude could try things almost for free, and my job was reacting; this is noise, that's real, you're over-reading, you're attributing the wrong person, miss it rather than fake it. That loop was the work, and the fumbles in this journal are part of it. Building with AI still meant mistakes. They were cheaper and came faster, and either of us could point out when we had talked ourselves somewhere silly.</p>
     <p>It replaced a fight I was never going to win: reading several chats and several article streams every day and trusting myself, at midnight, with eleven tabs open, to notice the one line that mattered. By June, a quieter version of that attention ran without me and handed me the shortlist. It wasn't always right. It was reliably less wrong than me at midnight, and on the mornings it surfaced something I'd have walked straight past, it paid for the whole month of subscriptions in a single message.</p>
   </div>
 
-  <p class="footer-note">A note on sources. This reads publications I personally pay for, for my own use, and I've deliberately kept every name out of it; the publications, the writers, the tickers, all of it. This was the first of my build journals; the rest came after it, written the same way, dates and dead-ends included. <a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
+  <p class="footer-note">A note on sources. This reads publications I personally pay for, for my own use, and I've deliberately kept every name out of it; the publications, the writers, the tickers, all of it. The other build journals are written the same way, dates and dead-ends included. <a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
 
   </article>
 </div>
