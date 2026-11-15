@@ -173,13 +173,13 @@
   <article>
     <p>I pay for more investing research than I can read, and than I should. A handful of independent writers I trust, each with a daily member chat that never stops, articles that arrive without warning, and one Asian-equities publication with its own busy group. The value was real and I was wasting it; the edge I was paying for went on the chore of keeping up, and the one line that mattered always seemed to get said at 2am in a thread I'd already scrolled past.</p>
 
-    <p>So the objective was narrow and a little greedy: distilled, trustworthy investment signal from a select set of sources I already trust, with the noise removed and the conviction kept. Not stock tips, not a recommendation engine; a daily read of what these specific voices are converging on, how strongly they mean it, and who's quietly accumulating what. Replace the unwinnable habit of reading everything with a system that reads everything and hands me the shortlist.</p>
+    <p>So the objective was narrow and a little greedy: distilled, trustworthy investment signal from a select set of sources I already trust, with the noise removed and the conviction kept. It gives no stock tips and no recommendations; it's a daily read of what these specific voices are converging on, how strongly they mean it, and who's buying what. Replace the unwinnable habit of reading everything with a system that reads everything and hands me the shortlist.</p>
 
     <p>I'm not a developer. I'm a market researcher by trade; turning messy human signal into something a business can act on is most of what this is. It got built across about five weeks of mornings and late nights, with Claude doing the building and me doing the deciding; I prompted, judged, caught what was off, and waited, and Claude did the typing and most of the figuring-out. This is the real record of that, dates and dead-ends included, because the deciding was the actual work and I think it's worth showing.</p>
 
     <div class="aside">
       <span class="tag">How to read this</span>
-      It's a journal, not a tidy after-the-fact story. The architecture diagrams are here, and so are the days I was confidently wrong. The interesting parts were almost never the code.
+      It's a journal, in date order. The architecture diagrams are here, and so are the days I was confidently wrong. The interesting parts were almost never the code.
     </div>
 
     <h2 style="margin-top:8px">The shape, before the story</h2>
@@ -222,7 +222,7 @@
     <div class="datechip"><span class="d">7 May</span><span class="wk">Thursday · week 1 · day 1</span></div>
     <h2>Reading the firehose</h2>
     <p>The first thing to solve isn't intelligence, it's plumbing; you can't analyse what you can't reach. Day one was a scraper that pulls posts and comments out of a paid chat into a local database. Boring, and the right place to start, because everything downstream is only as good as what lands here.</p>
-    <p>The first lesson arrived almost immediately and it was a human one, not a technical one: about half the people in a chat have no public profile, so you can know <em>what</em> was said and never <em>who</em> said it. I burned a while trying to resolve identities before accepting that the gap was structural, not a bug. A recurring theme started here; a lot of the work is learning what the data refuses to give you, and designing around the refusal.</p>
+    <p>The first lesson arrived almost immediately and it was about people: about half the people in a chat have no public profile, so you can know <em>what</em> was said and never <em>who</em> said it. I burned a while trying to resolve identities before accepting that the gap was permanent. A recurring theme started here; a lot of the work is learning what the data refuses to give you, and designing around the refusal.</p>
   </div>
 
   <div class="entry">
@@ -235,7 +235,7 @@
   <div class="entry">
     <div class="datechip"><span class="d">12–13 May</span><span class="wk">Tue–Wed · week 1</span></div>
     <h2>The hard part: deciding what counts as a signal</h2>
-    <p>This is where it stopped being plumbing. A chat is mostly noise; "gm", jokes, screenshots, and people asking what everyone thinks of a name. Out of that, I wanted only the lines where a person is genuinely taking a position, tagged with how much they meant it. Getting a model to do that reliably is less about prompting and more about defining, precisely, the thing you're looking for.</p>
+    <p>This is where it stopped being plumbing. A chat is mostly noise; "gm", jokes, screenshots, and people asking what everyone thinks of a name. Out of that, I wanted only the lines where a person is taking a position, tagged with how much they meant it. Getting a model to do that reliably is less about prompting and more about defining, precisely, the thing you're looking for.</p>
     <p>The rules that took the longest to pin down were all about <em>restraint</em>. A reader asking "thoughts on this one?" mentions a company while holding no view of it; that's not a signal. "There'll always be a buyer for these" is an observation, not a stance. A pasted news headline is the news's opinion, not the author's, unless they say otherwise. Each of these is obvious to a human and slippery to a model, and each one is a rule I had to write and then defend against the system's eagerness to find meaning in everything.</p>
 
     <div class="figure">
@@ -256,7 +256,7 @@
   <div class="entry">
     <div class="datechip"><span class="d">14–17 May</span><span class="wk">week 2</span></div>
     <h2>Choosing the cheap brain on purpose</h2>
-    <p>Reading every message with a frontier model would be lovely and would also quietly bleed money. So I ran a bake-off; the same few-shot examples against a flagship model and a much cheaper one, graded by hand. The cheap one agreed with the expensive one about ninety-odd percent of the time, at a small fraction of the cost, and its failures leaned the safe way; it under-read rather than hallucinated. Easy call. The expensive model gets saved for the single thing a human reads each day; the morning synthesis. Everything else, the millions of tiny reads, runs cheap.</p>
+    <p>Reading every message with a frontier model would be lovely and would also cost a fortune. So I ran a bake-off; the same few-shot examples against a flagship model and a much cheaper one, graded by hand. The cheap one agreed with the expensive one about ninety-odd percent of the time, at a small fraction of the cost, and its failures leaned the safe way; it under-read rather than hallucinated. Easy call. The expensive model gets saved for the single thing a human reads each day; the morning synthesis. Everything else, the millions of tiny reads, runs cheap.</p>
     <div class="figure plain">
       <div class="diagram" role="img" aria-label="A cheap model does the millions of small reads; an expensive model is reserved for the one daily synthesis a human reads.">
         <div class="cols">
@@ -272,7 +272,7 @@
     <div class="datechip"><span class="d">17–19 May</span><span class="wk">week 2</span></div>
     <h2>Turning signals into something I'd open</h2>
     <p>Now there were signals in a database; useless until shaped into a read. The brief got a fixed structure: what's new, what's converging across sources, the blunt action calls, the early first-mentions, the risks. And one rule that does most of the work; rank by <em>agreement</em>, not by volume. Counting mentions just surfaces whatever's loudest. What I care about is the quieter event of several independent writers landing on the same name, the same way, around the same time.</p>
-    <p>That forced a distinction I now think is the heart of the whole thing: whose voice it is. The people who write the publications are one tier; their own calls are what count toward conviction. Everyone else in the chat is a second tier, kept as colour and early warning, never quietly promoted into "the author said so." Conflating those two is the single easiest way to make a signal feed lie to you.</p>
+    <p>That forced a distinction I now think is the heart of the whole thing: whose voice it is. The people who write the publications are one tier; their own calls are what count toward conviction. Everyone else in the chat is a second tier, kept as colour and early warning, never promoted into "the author said so." Conflating those two is the single easiest way to make a signal feed lie to you.</p>
 
     <div class="figure">
       <div class="diagram" role="img" aria-label="Two tiers: the writers' own calls count toward conviction; the wider chat is kept as colour. Convergence is two or more independent writers on the same name the same way.">
@@ -282,7 +282,7 @@
         </div>
         <div class="arrow"></div>
         <div class="stage c-sage"><p class="t">convergence</p><p class="s">≥ 2 independent writers · same name · same way; that's the part worth a notification</p></div>
-        <p class="flowrail">ranking by agreement, not volume, is the rule that does most of the work; loud isn't signal, quiet independent agreement is</p>
+        <p class="flowrail">ranking by agreement rather than volume is the rule that does most of the work; several writers agreeing independently count for more than one loud one</p>
       </div>
       <div class="figcaption">whose voice it is matters as much as what they said</div>
     </div>
@@ -293,12 +293,12 @@
     <div class="datechip"><span class="d">20 May</span><span class="wk">Wednesday · the long day</span></div>
     <h2>The day everything came back half-written</h2>
     <p>This is my favourite entry, because it's the most honest about how building goes. The brief kept feeling thin on exactly the long, meaty articles that should have mattered most. The signals were there for short posts and missing for the big pieces, which made no sense until I looked at what was landing in the database: the long paid articles were arriving <em>truncated</em>, cut off right where the paywall sits, even though I was sending a valid paid login.</p>
-    <p>What followed was a couple of hours of detective work, almost all of it in Claude's hands; probe after probe, while I watched and guessed out loud. Was the login being ignored? No. A redirect? No. At one point the culprit looked like a compression setting quietly mangling the response, a real red herring Claude chased for a while. The answer was that one endpoint serves a polite truncated preview to everyone, and a different, less obvious endpoint serves the full body to a paid session. Switch endpoints, re-pull everything, problem gone.</p>
+    <p>What followed was a couple of hours of detective work, almost all of it in Claude's hands; probe after probe, while I watched and guessed out loud. Was the login being ignored? No. A redirect? No. At one point the culprit looked like a compression setting mangling the response, a real red herring Claude chased for a while. The answer was that one endpoint serves a polite truncated preview to everyone, and a different, less obvious endpoint serves the full body to a paid session. Switch endpoints, re-pull everything, problem gone.</p>
 
     <div class="figure plain">
       <div class="diagram" role="img" aria-label="The obvious endpoint returned a truncated article cut at the paywall; a different by-id endpoint returned the full paid body.">
         <div class="cols">
-          <div class="stage c-clay"><p class="t">the obvious way <span class="bad">✕</span></p><p class="s">the article comes back cut off at the paywall; looks fine, quietly missing half the body</p></div>
+          <div class="stage c-clay"><p class="t">the obvious way <span class="bad">✕</span></p><p class="s">the article comes back cut off at the paywall; looks fine, missing half the body</p></div>
           <div class="stage c-sage"><p class="t">the less obvious way <span class="good">✓</span></p><p class="s">the same article, fetched by its id; the full paid body</p></div>
         </div>
         <p class="flowrail">two hours of probes; the fix was one endpoint. most "bugs" are like this.</p>
@@ -318,7 +318,7 @@
     <div class="datechip"><span class="d">4 June</span><span class="wk">Thursday · week 4, after living with it</span></div>
     <h2>Grading my own homework</h2>
     <p>After a fortnight of receiving the daily brief, I stopped and audited it properly; ten briefs checked against what the system could have known. The test I trust most was a ground-truth one: I browsed the sources myself, wrote down three things I'd have wanted flagged, then traced each through the pipeline to see where it was won or lost. All three were sitting in the database. None had surfaced cleanly.</p>
-    <p>The verdict was clarifying and a little humbling: the reading and understanding were fine; the <em>last</em> step, deciding what to show, was the weak link. The worst offender was the risk section quietly attributing a community member's offhand quip to a named author. Good thing to catch, since misattribution in a trust-based feed is close to the worst failure it can have. I fixed it, then built the thing the audit told me I needed; a live layer.</p>
+    <p>The verdict was clarifying and a little humbling: the reading and understanding were fine; the <em>last</em> step, deciding what to show, was the weak link. The worst offender was the risk section attributing a community member's offhand quip to a named author. Good thing to catch, since misattribution in a trust-based feed is close to the worst failure it can have. I fixed it, then built the thing the audit told me I needed; a live layer.</p>
   </div>
 
   <div class="entry">
@@ -346,7 +346,7 @@
   <div class="entry">
     <div class="datechip"><span class="d">9 June</span><span class="wk">Tuesday · a detour that was my fault</span></div>
     <h2>Confidently wrong about my own desk</h2>
-    <p>Connecting that agent to the query service should have taken minutes. It turned into an evening, and the wrong idea was mine. I'd taken my own second machine for some separate, untrusted thing, and Claude, taking my word for it, built out a careful, fiddly way of keeping the two apart. It half-worked in a way that's worse than not working; the connection would say it was there, then quietly refuse.</p>
+    <p>Connecting that agent to the query service should have taken minutes. It turned into an evening, and the wrong idea was mine. I'd taken my own second machine for some separate, untrusted thing, and Claude, taking my word for it, built out a careful, fiddly way of keeping the two apart. It half-worked in a way that's worse than not working; the connection would say it was there, then refuse.</p>
     <p>The thing is, both machines are mine. They sit on the same desk. The moment I said that out loud, the whole elaborate solution evaporated; treat the second machine like the others, done. There was a smaller comedy inside it too, where the login kept silently signing in as the wrong account until we forced a fresh browser window. The two of us, Claude and me, both capable of real work, spending an hour solving a problem I'd invented by misremembering where my own computers live.</p>
     <div class="aside warn">
       <span class="tag">The pattern</span>
@@ -359,14 +359,14 @@
     <h2>The last source, and a missing flag</h2>
     <p>The final piece was folding in the Asian-equities publication, which was awkward because it lives on a different platform <em>and</em> has its member chat on a different one again; articles fetched one way, chat read another, both needing to land as a single voice so they'd converge together. That part went smoothly. The backfill didn't.</p>
     <p>We lost a chunk of the night to what looked like a deep data-loss bug; a backfill kept reporting it had processed two hundred items while saving exactly none. Claude read the code three times and even checked whether two processes were fighting over the database. The cause was a single flag Claude had left off the command, the one that says "write this down for real." It had been doing precisely what it was told, which was a dry run. Twice. My job that night was the unglamorous half of the partnership: keep asking "are you sure that's it?" until the embarrassingly simple answer surfaced.</p>
-    <p>In the same stretch we trimmed the cost where it had crept; the daily article summaries had been quietly using the expensive model, so Claude moved them to a cheaper one that does the job just as well, roughly halving the monthly spend. Boring, satisfying, the kind of thing that only matters because nobody's watching it.</p>
+    <p>In the same stretch we trimmed the cost where it had crept; the daily article summaries had been using the expensive model, so Claude moved them to a cheaper one that does the job just as well, roughly halving the monthly spend. Boring, satisfying, the kind of thing that only matters because nobody's watching it.</p>
   </div>
 
   <div class="entry">
     <div class="datechip"><span class="d">12 June</span><span class="wk">Friday · today</span></div>
     <h2>An honest second opinion</h2>
-    <p>With the thing finally complete, I had a separate model review the entire codebase cold, told to be skeptical and specific. It was a good call. It found a handful of real, quiet erosions; ways the system could double-count if I ever changed the rules, a way a failed write could silently mark an item as done and lose it, and a genuinely sharp catch on the brand-new code, where an expired login could let a truncated article slip in unnoticed. None of it was on fire. All of it was the kind of slow data-quality leak that costs you later. I fixed the ones worth fixing the same afternoon and wrote down the two that need a proper migration to do safely.</p>
-    <p>Getting a second model to attack your own work, with no ego in it, is one of the genuinely new things about building this way. It doesn't get tired or defensive, and it doesn't care that you just declared yourself finished.</p>
+    <p>With the thing finally complete, I had a separate model review the entire codebase cold, told to be skeptical and specific. It was a good call. It found a handful of real problems; ways the system could double-count if I ever changed the rules, a way a failed write could silently mark an item as done and lose it, and a sharp catch on the brand-new code, where an expired login could let a truncated article slip in unnoticed. None of it was on fire. All of it was the kind of slow data-quality leak that costs you later. I fixed the ones worth fixing the same afternoon and wrote down the two that need a proper migration to do safely.</p>
+    <p>Getting a second model to attack your own work, with no ego in it, is one of the new things about building this way. It doesn't get tired or defensive, and it doesn't care that you just declared yourself finished.</p>
   </div>
 
   <div class="entry">
@@ -379,11 +379,11 @@
   <div class="entry" style="border-top:0">
     <h2>What AI did, and what it didn&rsquo;t</h2>
     <p>Claude wrote almost all of the code, which is the least interesting thing about the whole project. What Claude could not do was decide what counted. It had no opinion on whether a wry one-liner was a real short or a joke, on how much to trust the crowd against the writer, on when "this aged well" is a position and when it's a postcard. It would happily extract a signal from a shrug if I let it. Every threshold in the thing is a judgement I had to make and then defend against the system's own eagerness to find meaning everywhere.</p>
-    <p>So the division of labour was clean and a little surprising: iteration was almost free, and the taste came out of a lot of imperfect reactions; this is noise, that's real, you're over-reading, you're attributing the wrong person, miss it rather than fake it. That loop was the work. The fumbles in this journal are not incidental to it; they <em>are</em> it. The good version of building with AI isn't fewer mistakes, it's cheaper ones, made faster, with Claude to say the obvious thing back to you, and you to Claude, when one of you has talked both of you somewhere silly.</p>
+    <p>So the division of labour was clean and a little surprising: Claude could try things almost for free, and my job was reacting; this is noise, that's real, you're over-reading, you're attributing the wrong person, miss it rather than fake it. That loop was the work, and the fumbles in this journal are part of it. Building with AI still meant mistakes. They were cheaper and came faster, and Claude could say the obvious thing back to me, and I to Claude, when one of us had talked both of us somewhere silly.</p>
     <p>It replaced a fight I was never going to win: reading several chats and several article streams every day and trusting myself, at midnight, with eleven tabs open, to notice the one line that mattered. By June, a quieter version of that attention ran without me and handed me the shortlist. It wasn't always right. It was reliably less wrong than me at midnight, and on the mornings it surfaced something I'd have walked straight past, it paid for the whole month of subscriptions in a single message.</p>
   </div>
 
-  <p class="footer-note">A note on sources. This reads publications I personally pay for, for my own use, and I've deliberately kept every name out of it; the publications, the writers, the tickers, all of it. The system is the point, not the people I read. This journal is the first of a few; I'm planning to document the other things I've built the same way, dates and dead-ends included. <a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
+  <p class="footer-note">A note on sources. This reads publications I personally pay for, for my own use, and I've deliberately kept every name out of it; the publications, the writers, the tickers, all of it. This was the first of my build journals; the rest came after it, written the same way, dates and dead-ends included. <a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
 
   </article>
 </div>

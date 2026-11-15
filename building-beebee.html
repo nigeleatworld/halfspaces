@@ -177,7 +177,7 @@
 
     <div class="aside">
       <span class="tag">How to read this</span>
-      A journal, not a product page. The device works; the interesting parts are the days it didn't, and the features that got rejected.
+      This is a journal. The device works; the interesting parts are the days it didn't, and the features that got rejected.
     </div>
 
     <h2 style="margin-top:8px">The shape, before the story</h2>
@@ -226,7 +226,7 @@
   <div class="entry">
     <div class="datechip"><span class="d">20–21 Aug</span><span class="wk">week 2</span></div>
     <h2>The gauge that lied politely</h2>
-    <p>One of the meters is an estimate: my heaviest AI model's weekly usage, reconstructed from local logs because the provider only reports it on a panel I'd have to go open. Checked against that panel, the estimate read 80.7% when the truth was 64. The cause was a decision, not a typo. The code treated cached reads as "nearly free" and left them out of the count, and nearly free multiplied by 633 million tokens is a real number. We rebuilt the estimate to weight every token type by what it costs, and it matched the provider's panel after that fix. It drifted again in September and needed fixing a second time.</p>
+    <p>One of the meters is an estimate: my heaviest AI model's weekly usage, reconstructed from local logs because the provider only reports it on a panel I'd have to go open. Checked against that panel, the estimate read 80.7% when the truth was 64. The cause was a deliberate choice. The code treated cached reads as "nearly free" and left them out of the count, and nearly free multiplied by 633 million tokens is a real number. We rebuilt the estimate to weight every token type by what it costs, and it matched the provider's panel after that fix. It drifted again in September and needed fixing a second time.</p>
     <p>The habit that came out of this: any gauge I build gets audited against ground truth on a schedule, because a dashboard that's wrong is worse than a terminal command that's annoying. Market research instincts, it turns out, transfer directly to hardware.</p>
   </div>
 
@@ -247,7 +247,7 @@
     <div class="datechip"><span class="d">31 Aug</span><span class="wk">week 3</span></div>
     <h2>Paging from the street, and forty quiet hours</h2>
     <p>The pager had one gap: it only worked from home WiFi, and the first time the button got pressed away from that WiFi it reached nothing, twice. The fix let the button reach the bridge from anywhere; the proof was ringing the kitchen from the phone on 5G.</p>
-    <p>The same day's log check found something worse. The bridge's log had grown to 92 megabytes, and inside it the same error repeated 72,678 times: the bridge refusing Beebee's check-ins, every two seconds, for roughly forty hours, after which it quietly healed itself. The pager had been dead for nearly two days and the household simply hadn't needed it, which is the most dangerous kind of luck. The cause was a classic Python trap; database connections that a <code>with</code> statement looks like it closes and doesn't, leaking one handle per check-in until the process ran out. We fixed the leak, capped the log, and I updated a personal rule: prefer detection to discipline, because a system that fails loudly is an inconvenience and one that heals itself before you look is a trap.</p>
+    <p>The same day's log check found something worse. The bridge's log had grown to 92 megabytes, and inside it the same error repeated 72,678 times: the bridge refusing Beebee's check-ins, every two seconds, for roughly forty hours, after which it healed itself. The pager had been dead for nearly two days and the household simply hadn't needed it, which is the most dangerous kind of luck. The cause was a classic Python trap; database connections that a <code>with</code> statement looks like it closes and doesn't, leaking one handle per check-in until the process ran out. We fixed the leak, capped the log, and I updated a personal rule: prefer detection to discipline, because a system that fails loudly is an inconvenience and one that heals itself before you look is a trap.</p>
   </div>
 
   <div class="entry">

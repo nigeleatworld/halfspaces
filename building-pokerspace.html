@@ -132,7 +132,7 @@
 
     <p>I could have polished the table and hoped nobody noticed. Instead the game went in the other direction, down into the parts a screenshot cannot prove. Legal minimum raises, incomplete all-ins, side pots, odd chips, uncalled bets, heads-up blind order, burns, tournament eliminations, chip conservation; each one is invisible until it breaks, and poker players notice immediately when it does.</p>
 
-    <p>The tests grew alongside it: one ugly betting edge case at a time, then simulated tournaments, then complete hands against deliberately simple exploit strategies. One preserved adversarial run covered 750 hands and 5,960 actions with no illegal move, stall, missing chip, or hidden-information read; a larger all-bot run later covered 15,000 hands and 130,394 decisions with the same clean boundaries. None of that proved the bots were brilliant, but it did prove they were playing legal poker without cheating.</p>
+    <p>The tests grew alongside it: one ugly betting edge case at a time, then simulated tournaments, then complete hands against deliberately simple exploit strategies. One preserved adversarial run covered 750 hands and 5,960 actions with no illegal move, stall, missing chip, or hidden-information read; a larger all-bot run later covered 15,000 hands and 130,394 decisions with the same clean boundaries. None of that proved the bots were brilliant. It did prove they were playing legal poker without cheating.</p>
 
     <div class="figure">
       <div class="stack" role="img" aria-label="Pokerspace grew in three layers: a rules engine underneath, opponent behaviour in the middle, and a teaching layer on top. The rules became strongest first; the teaching layer arrived last and proved least trustworthy.">
@@ -147,19 +147,19 @@
 
     <h2>A tournament measured in hands</h2>
 
-    <p>The game began as an endless cash table where busted players quietly reappeared with fresh chips. Nothing mattered. A tournament gave it a shape: 3,000 chips, eight seats, rising blinds, one winner. The small design choice I like most is that the blind levels advance by completed hands, not time. Pokerspace has three pace settings; if the clock controlled the blinds, playing slowly would make the tournament harder for no poker reason. Seven hands is seven hands at every speed.</p>
+    <p>The game began as an endless cash table where busted players reappeared with fresh chips. Nothing mattered. A tournament gave it a shape: 3,000 chips, eight seats, rising blinds, one winner. The small design choice I like most is that the blind levels advance by completed hands, not time. Pokerspace has three pace settings; if the clock controlled the blinds, playing slowly would make the tournament harder for no poker reason. Seven hands is seven hands at every speed.</p>
 
-    <p>The last two players exposed another fake seam. Full-table position labels were leaking into heads-up, so both opponents became too eager to fold and politely handed each other the blinds. A separate heads-up policy fixed the worst of it: across 60,000 simulated preflop hands, the small blind raised 59% and folded 13%, while the big blind defended an open about 61% of the time. The same run caught the next problem, though; those frequencies barely changed between five and sixty big blinds, so the blind-walking was fixed but short-stack play still was not.</p>
+    <p>The last two players exposed another fake seam. Full-table position labels were leaking into heads-up, so both opponents became too eager to fold and politely handed each other the blinds. A separate heads-up policy fixed the worst of it: across 60,000 simulated preflop hands, the small blind raised 59% and folded 13%, while the big blind defended an open about 61% of the time. The same run caught the next problem, though; those frequencies barely changed between five and sixty big blinds, so the blind-walking was fixed while short-stack play still was not.</p>
 
     <h2>River Room was the wrong name</h2>
 
     <p>The first build was called River Room. It was pleasant and generic, which was the problem. Pokerspace arrived later; not outer space, no planets or neon galaxies, just a private room where poker happens. The table moved toward walnut, green felt, oxblood controls, brass details, and cream cards. &ldquo;Space&rdquo; became room rather than theme.</p>
 
-    <p>This was also when the game stopped borrowing famous players in spirit. Seven original opponents remained, organised into five measured play styles rather than seven flattering bios: Pressure, Balanced, Value, Trap, and Nit. They are credible recreational bots, not solvers and not Phil Ivey in a JavaScript file. The smaller claim is the truer one.</p>
+    <p>This was also when the game stopped borrowing famous players in spirit. Seven original opponents remained, organised into five measured play styles rather than seven flattering bios: Pressure, Balanced, Value, Trap, and Nit. They are credible recreational bots, not solvers and not Phil Ivey in a JavaScript file.</p>
 
     <h2>Folding should not end the hand</h2>
 
-    <p>The feature that made the game feel like its own thing came from a dead moment. In single-player poker, folding usually means waiting while bots finish without you. Pokerspace turns that wait into spectator mode: the remaining players&rsquo; win percentages and exact outs appear as the board develops. You get to watch the hand you left, not click past it.</p>
+    <p>The feature that made the game feel like its own thing came from a dead moment. In single-player poker, folding usually means waiting while bots finish without you. Pokerspace turns that wait into spectator mode: the remaining players&rsquo; win percentages and exact outs appear as the board develops. You get to watch the rest of the hand you left.</p>
 
     <figure class="product-shot">
       <img src="assets/pokerspace-spectator.png" width="1280" height="800" loading="lazy" alt="The actual Pokerspace workshop table after the player folds preflop. Two remaining opponents show live equity badges on the felt, the flop is visible in the centre, and the spectator tray explains the exact runout calculation below the table.">
@@ -168,7 +168,7 @@
 
     <p>The first version put all of that into a cramped rectangle under the table. It technically displayed the information and made it easy not to see. The better version moved the numbers onto the felt beside the live cards. This became a recurring lesson: secondary information should live where the decision is happening, not where the layout happened to have spare pixels.</p>
 
-    <h2>The phone could open the file, but not play it</h2>
+    <h2>The phone could open the file and not play it</h2>
 
     <p>Because it is one self-contained HTML file, I assumed sending it to my phone would be the easy part. Telegram&rsquo;s document preview opened it beautifully and blocked the JavaScript, so the tournament button did nothing. The file worked; the thing displaying it did not. I spent longer than I should have checking the game before putting up a temporary web tunnel and playing the exact public link on a phone.</p>
 
@@ -222,16 +222,19 @@
 
     <p>Pokerspace is not an online poker room, a social casino, or a solver. It was becoming a private offline Hold&rsquo;em training room: credible recreational opponents, a tournament with real consequence, spectator equity after a fold, and post-hand learning careful enough to say &ldquo;ungraded&rdquo; when it does not know.</p>
 
-    <p>It still lacked the reason to return tomorrow. There was no lasting career, no pattern of recurring leaks, no next-session goal; saving a tournament was persistence, not progression. The opponents were credible rather than proven strong. That, and the missing career, were the next real jobs. More decorative features were not.</p>
+    <p>It still lacked the reason to return tomorrow. There was no lasting career, no pattern of recurring leaks, no next-session goal; saving a tournament only let you resume it. The opponents were credible rather than proven strong. That and the missing career were the next real jobs, ahead of more decorative features.</p>
 
     <div class="status-card">
       <strong>Where it stands</strong>
       Out of the workshop as of October, and <a href="/pokerspace">playable here</a>. One canonical game file, 264 automated tests, a release check that proves the packaged ZIP matches the tested file, and geometry checks at 320, 360 and 390 pixels, and on desktop. The first days of October added the two things the August review said were missing: a career (a play-money bankroll, a ladder of shootout events from a Freeroll to a 10,000 Main Event, real payout tables, and a record that names your recurring leak) and opponents that get harder up that ladder: short-stack push/fold charts from a solver written for the purpose, bubble awareness, adaptation to how you play, and from the third tier five distinct strategy families. The benchmark behind that claim ran 1.4 million hands; at the top tier nothing simple beats them, and tier-four bots win about two tables in three against the old ones. Still not solver-grade, and the README says so. The last round came from my own play-test: the table was too wordy, chips never visibly moved, and nothing taught a first hand. Now bets slide out as chips and sweep into the pot, the table says less, and a guided hand teaches the controls by doing. The opponents are credible recreational players rather than proven strong ones; tell me where they fall short.
     </div>
 
-    <p>The original brief was to make world-class poker opponents in one shot. Two months later, the useful result is almost the opposite of that sentence. Good poker software is a stack of unglamorous truths: every chip conserved, every action legal, every opponent kept away from hidden cards, every lesson consistent with the last one. The visuals make it inviting; the restraint makes it worth trusting.</p>
+    <p>The original brief was to make world-class poker opponents in one shot. Two months later, the useful result is almost the opposite of that sentence. Good poker software is a stack of unglamorous truths: every chip conserved, every action legal, every opponent kept away from hidden cards, every lesson consistent with the last one.</p>
 
-    <p>The playable game now sits beside this journal. Not as proof that one prompt can make a finished product, because it cannot; as proof that a loose prompt can start a serious process, if you are willing to keep finding the part that is pretending.</p>
+    <p>The playable game now sits beside this journal. One prompt did not make a finished product. It started a process that did, because we kept finding the part that was pretending.</p>
+
+    <h2>What AI did, and what it didn&rsquo;t</h2>
+    <p>Mr. B built the first version with me in August: the rules engine, the opponents and the tests. From late September, Claude Code sessions wrote each change as a pull request and Codex reviewed every one. Most failed their first review; twice the problem was side-pot maths that would have taught the wrong lesson. The sessions&rsquo; own summaries sounded sure and were wrong in the details, so nothing merged on a summary alone. My part: the original brief, the call to stop adding features and get a cold review, a yes or no on each next step, including the career mode, and my own play-tests. They found what the tests couldn&rsquo;t: the same fold described two ways in August, and in October a wordy table, chips that never moved, and nothing to teach a first hand.</p>
 
     <p class="footer-note"><a href="/nigel/">Back to Nigel&rsquo;s work</a> &middot; <a href="/pokerspace">Play Pokerspace</a> &middot; <a href="mailto:nigel@halfspaces.co?subject=Pokerspace%20feedback">Send feedback</a></p>
   </article>
