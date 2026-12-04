@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Bitpybit · Can you spot the silent Python bug?</title>
+<meta name="description" content="Try a 60-second Python reading challenge from Bitpybit 2.0: predict the output, trace variables step by step, and see why a script that runs cleanly still prints the wrong number.">
+<link rel="canonical" href="https://halfspaces.co/try-bitpybit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Halfspaces">
+<meta property="og:title" content="Bitpybit · The code runs. Is it right?">
+<meta property="og:description" content="Try a 60-second Python reading challenge: this 6-line script prints 5.0 instead of 3.75. Step through the variables and spot why.">
+<meta property="og:url" content="https://halfspaces.co/try-bitpybit">
+<meta property="og:image" content="https://halfspaces.co/assets/og-bitpybit-2.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitpybit · The code runs. Is it right?">
+<meta name="twitter:description" content="Try a 60-second Python reading challenge: this 6-line script prints 5.0 instead of 3.75. Step through the variables and spot why.">
+<meta name="twitter:image" content="https://halfspaces.co/assets/og-bitpybit-2.0.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+:root{
+  --paper:#FAF8F5; --card:#F5F1E9; --stone:#D5CCC0; --ink:#2C2A26; --slate:#4A453F;
+  --forest:#37684A; --forest-wash:#E7F1EA; --terra:#9D412F; --terra-wash:#F7E8E3;
+  --editor:#1F1E1B; --chrome:#2A2824; --kw:#EBBA6C; --str:#9AD4A2; --num:#EA997A; --bi:#8CC4DA;
+  --mono:ui-monospace,"SF Mono","Menlo",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--stone);margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.badge{background:var(--editor);color:var(--paper);font:700 15px/1 var(--mono);padding:7px 11px;border-radius:7px}
+.badge span{color:var(--terra)}
+.kicker{font:600 12px/1.2 var(--mono);letter-spacing:.08em;color:var(--forest);text-transform:uppercase;margin:0 0 8px}
+h1{font:700 clamp(26px,5vw,34px)/1.15 var(--mono);margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--slate);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--stone);border-radius:12px;padding:18px;margin-bottom:18px}
+.editor{background:var(--editor);border-radius:12px;overflow:hidden;border:1px solid rgba(44,42,38,.25);margin-bottom:14px}
+.chrome{background:var(--chrome);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);color:#C8C3B8}
+.dots{display:flex;gap:6px}.dot{width:8px;height:8px;border-radius:50%}
+.lines{padding:10px 0;font:15px/1.65 var(--mono);overflow-x:auto}
+.line{display:flex;padding:3px 16px 3px 0;border-left:4px solid transparent;white-space:pre}
+.line.active{background:rgba(55,104,74,.32);border-left-color:var(--str)}
+.line.dim{opacity:.42}
+.line.minus{background:rgba(157,65,47,.30);border-left-color:var(--terra)}
+.line.plus{background:rgba(55,104,74,.34);border-left-color:var(--str)}
+.ln{width:38px;text-align:right;padding-right:14px;color:rgba(250,248,245,.55);user-select:none}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.num{color:var(--num)}.bi{color:var(--bi)}.txt{color:var(--paper)}
+.choices{display:grid;gap:10px;margin:14px 0 18px}
+button.choice{text-align:left;padding:14px 16px;border-radius:10px;border:1.5px solid var(--stone);background:var(--paper);color:var(--ink);font:16px var(--sans);cursor:pointer;display:flex;align-items:center;gap:12px;min-height:50px}
+button.choice:hover:not(:disabled){border-color:var(--ink)}
+button.choice.correct{background:var(--forest-wash);border-color:var(--forest);font-weight:600}
+button.choice.wrong{background:var(--terra-wash);border-color:var(--terra)}
+button.choice.muted{opacity:.45}
+.pill{font:600 12px var(--mono);background:#EDE6D8;color:var(--slate);width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:600 15px var(--mono);padding:12px 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.btn.forest{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+.btn.outline{background:var(--paper);color:var(--ink)}
+.btn.outline-forest{background:var(--paper);color:var(--forest);border-color:var(--forest)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vchip{font:13px var(--mono);padding:5px 10px;border-radius:6px;background:var(--paper);border:1px solid var(--stone);color:var(--ink)}
+.vchip.changed{background:var(--forest-wash);border-color:var(--forest);color:var(--forest);font-weight:600}
+.outbar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}
+.outbox{padding:12px;border-radius:8px;font:600 16px var(--mono)}
+.outbox small{display:block;font:600 11px var(--sans);letter-spacing:.06em;margin-bottom:3px}
+.outbox.bad{background:var(--terra-wash);color:var(--ink)}.outbox.bad small{color:var(--terra)}
+.outbox.good{background:var(--forest-wash);color:var(--ink)}.outbox.good small{color:var(--forest)}
+.hidden{display:none}
+.cta-box{background:var(--paper);border:1.5px solid var(--forest);border-radius:14px;padding:22px;margin-top:26px}
+footer{margin-top:34px;font:13px var(--mono);color:var(--slate);display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="/bitpybit">
+    <span class="badge">bit<span>.</span></span>
+    <strong style="font:600 15px var(--mono)">BITPYBIT</strong>
+  </a>
+  <a class="btn forest" style="padding:8px 14px;min-height:38px;font-size:13px" href="https://apps.apple.com/app/id6814713544">Get on App Store</a>
+</header>
+
+<p class="kicker">60-second Python reading challenge · Case 1 of 36</p>
+<h1>The missing zero</h1>
+<p class="sub">This script runs with zero errors. Can you predict what it prints and spot why the answer is wrong?</p>
+
+<div class="card">
+  <p class="kicker">The task</p>
+  <p style="margin:0">Find the average submitted rating. Ratings range from <strong>0 to 5</strong>. <code>None</code> means no rating was submitted. Include valid zero ratings.</p>
+</div>
+
+<div class="editor">
+  <div class="chrome">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="dots"><span class="dot" style="background:var(--terra)"></span><span class="dot" style="background:var(--kw)"></span><span class="dot" style="background:var(--forest)"></span></div>
+      <span id="filename">script.py</span>
+    </div>
+    <span id="mode-tag">Python</span>
+  </div>
+  <div class="lines" id="code-lines"></div>
+</div>
+
+<div class="card hidden" id="trace-panel">
+  <p class="kicker" id="trace-head">Step-by-step trace</p>
+  <p id="trace-note" style="margin:0 0 8px;font-weight:500"></p>
+  <div class="vars" id="trace-vars"></div>
+  <div class="row">
+    <button class="btn outline" id="trace-back">Back</button>
+    <button class="btn forest" id="trace-next">Next step</button>
+  </div>
+</div>
+
+<div id="diff-output" class="outbar hidden">
+  <div class="outbox bad"><small>ORIGINAL OUTPUT</small>5.0</div>
+  <div style="font:700 18px var(--mono);color:var(--slate)">-&gt;</div>
+  <div class="outbox good"><small>FIXED OUTPUT</small>3.75</div>
+</div>
+
+<div class="row" style="margin-bottom:22px">
+  <button class="btn outline-forest" id="btn-trace">Watch it run (step by step)</button>
+  <button class="btn outline hidden" id="btn-diff">Compare fix</button>
+</div>
+
+<section id="quiz">
+  <h2 style="font:600 18px var(--mono);margin:0 0 6px">Which average does this script print?</h2>
+  <div class="choices" id="choices">
+    <button class="choice" data-val="3.75"><span class="pill">A</span>3.75</button>
+    <button class="choice" data-val="5.0"><span class="pill">B</span>5.0</button>
+    <button class="choice" data-val="3.0"><span class="pill">C</span>3.0</button>
+    <button class="choice" data-val="0.0"><span class="pill">D</span>0.0</button>
+  </div>
+  <div class="card hidden" id="feedback"></div>
+</section>
+
+<section class="cta-box">
+  <p class="kicker">Want 35 more cases like this?</p>
+  <h2 style="font:700 22px var(--mono);margin:0 0 8px">Bitpybit 2.0 for iPhone &amp; iPad</h2>
+  <p style="margin:0 0 14px;color:var(--slate)">36 real-world Python reading cases across 12 topics (missing zeroes, boundaries, denominators, duplicates, percentages, weighted averages, dirty labels, dates, floats, sorting, dict defaults, and list copies), plus 181 free foundations and Bug Hunt drills. 100% offline. No account. No subscription.</p>
+  <div class="row">
+    <a class="btn forest" href="https://apps.apple.com/app/id6814713544">Download free on the App Store</a>
+    <a class="btn outline" href="/building-bitpybit">Read the build journal</a>
+  </div>
+</section>
+
+<footer>
+  <span>Bitpybit by Nigel Lin</span>
+  <a href="/bitpybit">Support &amp; privacy</a>
+  <a href="/nigel/#bitpybit">More by Nigel</a>
+</footer>
+</main>
+
+<script>
+const CODE = [
+  '<span class="txt">scores = [</span><span class="num">0</span><span class="txt">, </span><span class="num">5</span><span class="txt">, </span><span class="num">5</span><span class="txt">, </span><span class="num">5</span><span class="txt">, </span><span class="kw">None</span><span class="txt">]</span>',
+  '<span class="txt">valid = []</span>',
+  '<span class="kw">for</span><span class="txt"> score </span><span class="kw">in</span><span class="txt"> scores:</span>',
+  '<span class="txt">    </span><span class="kw">if</span><span class="txt"> score:</span>',
+  '<span class="txt">        valid.append(score)</span>',
+  '<span class="bi">print</span><span class="txt">(</span><span class="bi">sum</span><span class="txt">(valid) / </span><span class="bi">len</span><span class="txt">(valid))</span>'
+];
+const FIX_LINE = '<span class="txt">    </span><span class="kw">if</span><span class="txt"> score </span><span class="kw">is not None</span><span class="txt">:</span>';
+const TRACE = [
+  {line:0, note:'scores holds 5 entries, including a real 0 and a missing None.', vars:[['scores','[0, 5, 5, 5, None]',true]]},
+  {line:1, note:'valid starts as an empty list.', vars:[['scores','[0, 5, 5, 5, None]',false],['valid','[]',true]]},
+  {line:2, note:'First loop item: score = 0.', vars:[['valid','[]',false],['score','0',true]]},
+  {line:3, note:'if score: is FALSE for 0! Python treats 0 as falsy, so the valid zero is skipped.', vars:[['valid','[]',false],['score','0',false]]},
+  {line:2, note:'Next loop item: score = 5.', vars:[['valid','[]',false],['score','5',true]]},
+  {line:3, note:'if score: is True for 5 (enters block).', vars:[['valid','[]',false],['score','5',false]]},
+  {line:4, note:'Appends 5 -> valid becomes [5]. (Same for the next two fives -> [5, 5, 5].)', vars:[['valid','[5, 5, 5]',true],['score','5',false]]},
+  {line:2, note:'Last loop item: score = None.', vars:[['valid','[5, 5, 5]',false],['score','None',true]]},
+  {line:3, note:'if score: is False for None (skipped as intended).', vars:[['valid','[5, 5, 5]',false],['score','None',false]]},
+  {line:5, note:'sum([5, 5, 5]) / len([5, 5, 5]) = 15 / 3 -> prints 5.0 (missing the valid 0, which would give 3.75).', vars:[['valid','[5, 5, 5]',false],['output','5.0',true]]}
+];
+let mode='read', step=0, answered=false;
+const codeEl=document.getElementById('code-lines');
+const tracePanel=document.getElementById('trace-panel');
+const diffOut=document.getElementById('diff-output');
+const fnEl=document.getElementById('filename');
+const tagEl=document.getElementById('mode-tag');
+
+function renderCode(){
+  if(mode==='diff'){
+    fnEl.textContent='fix.diff'; tagEl.textContent='Before / After';
+    codeEl.innerHTML=CODE.map((html,i)=>{
+      if(i===3){
+        return `<div class="line minus"><span class="ln">-</span>${html}</div><div class="line plus"><span class="ln">+</span>${FIX_LINE}</div>`;
+      }
+      return `<div class="line"><span class="ln">${i+1}</span>${html}</div>`;
+    }).join('');
+    diffOut.classList.remove('hidden');
+    tracePanel.classList.add('hidden');
+    return;
+  }
+  diffOut.classList.add('hidden');
+  fnEl.textContent='script.py';
+  if(mode==='trace'){
+    const f=TRACE[step];
+    tagEl.textContent=`Step ${step+1}/${TRACE.length}`;
+    codeEl.innerHTML=CODE.map((html,i)=>{
+      const cls=i===f.line?'line active':'line dim';
+      return `<div class="${cls}"><span class="ln">${i+1}</span>${html}</div>`;
+    }).join('');
+    tracePanel.classList.remove('hidden');
+    document.getElementById('trace-head').textContent=`STEP-BY-STEP TRACE · STEP ${step+1} OF ${TRACE.length}`;
+    document.getElementById('trace-note').textContent=f.note;
+    document.getElementById('trace-vars').innerHTML=f.vars.map(([k,v,c])=>`<span class="vchip ${c?'changed':''}">${k} = ${v}</span>`).join('');
+    document.getElementById('trace-back').disabled=step===0;
+    document.getElementById('trace-next').textContent=step===TRACE.length-1?'Done':'Next step';
+    return;
+  }
+  tagEl.textContent='Python';
+  tracePanel.classList.add('hidden');
+  codeEl.innerHTML=CODE.map((html,i)=>`<div class="line"><span class="ln">${i+1}</span>${html}</div>`).join('');
+}
+
+document.getElementById('btn-trace').onclick=()=>{mode='trace';step=0;renderCode();};
+document.getElementById('btn-diff').onclick=()=>{mode=(mode==='diff'?'read':'diff');document.getElementById('btn-diff').textContent=mode==='diff'?'Hide fix':'Compare fix';renderCode();};
+document.getElementById('trace-back').onclick=()=>{if(step>0){step--;renderCode();}};
+document.getElementById('trace-next').onclick=()=>{if(step<TRACE.length-1){step++;}else{mode='read';}renderCode();};
+
+document.querySelectorAll('#choices .choice').forEach(btn=>{
+  btn.onclick=()=>{
+    if(answered)return;
+    answered=true;
+    const val=btn.dataset.val;
+    document.querySelectorAll('#choices .choice').forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.val==='5.0')b.classList.add('correct');
+      else if(b===btn)b.classList.add('wrong');
+      else b.classList.add('muted');
+    });
+    const fb=document.getElementById('feedback');
+    fb.classList.remove('hidden');
+    fb.innerHTML=`<p class="kicker" style="color:${val==='5.0'?'var(--forest)':'var(--terra)'}">${val==='5.0'?'Correct · Prints 5.0':'Not quite · Prints 5.0'}</p>
+      <p style="margin:0 0 8px"><code>if score:</code> drops the valid <code>0</code> alongside <code>None</code> because Python treats <code>0</code> as falsy. Only the three fives enter <code>valid</code>, giving <code>15 / 3 = 5.0</code> instead of the true average <code>15 / 4 = 3.75</code>.</p>
+      <p style="margin:0;color:var(--slate)">Use <strong>Compare fix</strong> or <strong>Watch it run</strong> above to see the fix in action.</p>`;
+    document.getElementById('btn-diff').classList.remove('hidden');
+  };
+});
+renderCode();
+</script>
+</body>
+</html>
