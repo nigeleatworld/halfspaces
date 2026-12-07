@@ -139,6 +139,7 @@ button, input { font: inherit; }
 .copy { grid-area: copy; }
 .actions { grid-area: actions; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
 .device-wrap { grid-area: device; }
+.moment:not(.done) .device-wrap { cursor: pointer; }
 .ask { margin: 0; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; max-width: 19ch; }
 .who { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .states { display: grid; margin-top: 22px; max-width: 44ch; }
@@ -168,12 +169,12 @@ button, input { font: inherit; }
 .appbar small { display: block; color: var(--ui); font-size: 12px; }
 .appbar h3 { margin: 1px 0 0; font-size: 18px; }
 .appbar .av { width: 34px; height: 34px; border-radius: 50%; background: #DCE6F0; color: #24476B; font: 700 12px/34px var(--sans); text-align: center; flex: none; }
-.banner { position: absolute; left: 10px; right: 10px; top: 46px; z-index: 3; display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 11px 12px; border-radius: 18px; background: #F6F6F3; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .3); transform: translateY(-140%); transition: transform .6s var(--ease); }
+.banner { position: absolute; left: 10px; right: 10px; top: 46px; z-index: 3; display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 11px 12px; border-radius: 18px; background: #F6F6F3; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(calc(-100% - 60px)); transition: transform .6s var(--ease), opacity .35s ease; }
 .banner .av { width: 30px; height: 30px; border-radius: 50%; background: #CFE3D6; color: #1F5136; font: 700 11px/30px var(--sans); text-align: center; }
 .banner b { font-size: 13px; }
 .banner b small { color: var(--ui); font-weight: 400; margin-left: 6px; }
 .banner p { margin: 1px 0 0; font-size: 13px; line-height: 1.35; }
-.banner.show { transform: none; }
+.banner.show { opacity: 1; transform: none; }
 .banner.is-sent .av { background: var(--ink); color: var(--paper); }
 
 /* m1: quote files merge into one quote */
@@ -305,7 +306,7 @@ button, input { font: inherit; }
 .prose p { margin: 0 0 18px; font-size: 20px; line-height: 1.55; }
 .prose p:last-child { margin-bottom: 0; }
 .person { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
-.person img { width: 220px; height: auto; display: block; border-radius: 3px; }
+.person img { width: 220px; height: auto; display: block; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 .bio p { margin: 0 0 14px; font-size: 20px; line-height: 1.55; max-width: 56ch; }
 .more { display: inline-block; padding: 6px 0; font-weight: 600; text-underline-offset: 3px; }
 .quote { margin: 36px 0 0; max-width: 60ch; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -703,7 +704,7 @@ footer a { display: inline-block; padding: 6px 0; }
                 </fieldset>
                 <p class="picked" id="picked" aria-live="polite"></p>
                 <div class="act">
-                    <a class="btn" href="mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co">Email us about yours</a>
+                    <a class="btn" id="payoff-mail" href="mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co">Email us about yours</a>
                     <span class="contact-address">nigel@halfspaces.co</span>
                 </div>
             </div>
@@ -714,7 +715,7 @@ footer a { display: inline-block; padding: 6px 0; }
 
     <section class="wrap sec" id="who">
         <div class="person">
-            <img src="/assets/nigel-neutral.jpg" alt="Portrait of Nigel Lin" width="430" height="520" loading="lazy" decoding="async">
+            <img src="/assets/nigel-cutout.png" alt="Portrait of Nigel Lin" width="430" height="520" loading="lazy" decoding="async">
             <div>
                 <h2>Nigel Lin</h2>
                 <div class="bio">
@@ -806,10 +807,20 @@ footer a { display: inline-block; padding: 6px 0; }
         }
         var picked = document.getElementById('picked');
         picked.textContent = room ? (n ? n + ' minutes for ' + room + '. Let’s find yours.' : 'Good choice. Let’s find the time for ' + room + '.') : '';
+        var mail = document.getElementById('payoff-mail');
+        if (mail) {
+            var base = 'mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co';
+            var labels = { m1: 'versioning quotes', m2: 'chasing suppliers', m3: 're-typing bookings', m4: 'late-night customer messages' };
+            var chosen = moments.filter(function (el) { return fixed[el.id]; }).map(function (el) { return labels[el.id]; });
+            var lines = [];
+            if (chosen.length) lines.push('The parts that sounded like my day: ' + chosen.join(', ') + '.');
+            if (room) lines.push('I\u2019d like to make room for ' + room + '.');
+            mail.href = lines.length ? base + '&body=' + encodeURIComponent('Hi Nigel,\n\n' + lines.join('\n') + '\n\nHere\u2019s what\u2019s eating my week:\n') : base;
+        }
     }
 
     moments.forEach(function (m) {
-        var min = +m.dataset.min, banner = m.querySelector('.banner');
+        var min = +m.dataset.min, banner = m.querySelector('.banner'), device = m.querySelector('.device-wrap');
         var fixBtn = m.querySelector('.fix'), again = m.querySelector('.again'), skip = m.querySelector('.skip'), undo = m.querySelector('.undo');
 
         if (banner) {
@@ -828,6 +839,11 @@ footer a { display: inline-block; padding: 6px 0; }
             m._reset = function () { text.textContent = banner.dataset.ask; who.innerHTML = whoAsk; av.textContent = avAsk; banner.classList.remove('is-sent'); banner.classList.add('show'); };
         }
 
+        if (device) {
+            device.addEventListener('click', function () {
+                if (!m.classList.contains('done')) fixBtn.click();
+            });
+        }
         fixBtn.addEventListener('click', function () {
             m.classList.add('done');
             if (m._fix) m._fix();
