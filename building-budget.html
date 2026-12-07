@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="Building the budget dashboard · a build journal · halfspaces">
 <meta name="twitter:description" content="One page, built from my own bank and card exports, that shows where the money goes; most of the work was making sure it never shows a plausible wrong number.">
 <meta name="twitter:image" content="https://halfspaces.co/assets/og-journal.png">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-company.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -71,24 +71,38 @@
 </style>
 
 <style>
-  /* October 2026 redesign: neutral page, Source Serif 4 + Source Sans 3 (matches the homepage) */
+  /* Site frame: company paper (#F4F5F2) and ink (#16201B), with Source Serif 4 + Source Sans 3 for long reading */
   :root{
-    --warm-white:#FFFFFF; --parchment:#F2F2F4; --linen:#F2F2F4; --stone:#D6D6DA;
-    --charcoal:#0E0E10; --slate:#3A3A40; --ash:#6A6A72; --slate-blue:#0E0E10;
-    --line:rgba(14,14,16,.10); --line-strong:rgba(14,14,16,.26);
+    --warm-white:#F4F5F2; --parchment:#EAECE7; --linen:#EAECE7; --stone:#CFD4CC;
+    --charcoal:#16201B; --slate:#3C4842; --ash:#56605B; --slate-blue:#16201B; --terracotta:#B23C1B;
+    --line:rgba(22,32,27,.14); --line-strong:rgba(22,32,27,.30);
     --serif:"Source Serif 4",Georgia,serif;
     --sans:"Source Sans 3",system-ui,-apple-system,sans-serif;
     --mono:"Source Sans 3",system-ui,-apple-system,sans-serif;
+    --nunito:"Nunito",ui-rounded,system-ui,sans-serif;
   }
   h1,h2,h3{font-weight:400}
   h1,h2{font-family:var(--serif)}
   .kicker,.aside .tag,.datechip,.runmeta,.figcaption,.footer-note,.flowrail{text-transform:none; letter-spacing:0}
   .svglabel,.svgsub,.svgnote,.svgbig{font-family:"Source Sans 3",system-ui,sans-serif}
   code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .hs-top{width:min(1180px,100% - 64px);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;height:84px}
+  .hs-top img{height:30px;width:auto;display:block}
+  .hs-top nav{display:flex;gap:24px}
+  .hs-top nav a{color:var(--charcoal);font:600 16px/1 var(--nunito);padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .hs-top :focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+  header.masthead{padding:32px 0 14px}
+  @media (max-width:860px){.hs-top{width:calc(100% - 32px);height:68px}.hs-top img{height:24px}}
+  @media (max-width:380px){.hs-top nav{gap:14px}.hs-top nav a{font-size:15px}.hs-top img{height:22px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 </head>
 <body>
+<header class="hs-top">
+  <a href="/" aria-label="Halfspaces home"><img src="/assets/lockup.svg" alt="Halfspaces" width="131" height="30"></a>
+  <nav aria-label="Site"><a href="/nigel/">Work</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav>
+</header>
 <main id="journal">
 <div class="wrap">
 <header class="masthead">
