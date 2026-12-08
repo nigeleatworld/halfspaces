@@ -78,7 +78,7 @@
         .nv-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 0 44px; }
         @media (min-width: 900px) { .nv-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; padding: 44px 0 64px; align-items: start; } }
         .nv-portrait { margin: 0 0 14px; }
-        .nv-portrait img { width: 104px; height: 126px; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+        .nv-portrait img { width: 104px; height: 126px; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(#000 78%, transparent), linear-gradient(to left, transparent, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 78%, transparent), linear-gradient(to left, transparent, #000 14%); mask-composite: intersect; }
         .nv-hero h1 { margin: 0; font: 400 clamp(34px, 5vw, 56px)/1.08 var(--serif); letter-spacing: -.012em; text-wrap: balance; max-width: 13em; }
         .nv-lede { margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: var(--slate); max-width: 34em; }
         .nv-lede a, .nv-idx a, .nv-quote a, .nv-close a, .nv-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
