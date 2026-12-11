@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting the agents under one roof · a build journal · halfspaces</title>
+<meta name="description" content="After eight months of adding agents and background jobs across two Mac minis, I spent three days rebuilding the setup around Slack, hard boundaries, and a plain list of what is still unproven.">
+<link rel="canonical" href="https://halfspaces.co/building-agent-stack">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Putting the agents under one roof · a build journal · halfspaces">
+<meta property="og:description" content="After eight months of adding agents and background jobs across two Mac minis, I spent three days rebuilding the setup around Slack, hard boundaries, and a plain list of what is still unproven.">
+<meta property="og:url" content="https://halfspaces.co/building-agent-stack">
+<meta property="og:image" content="https://halfspaces.co/assets/og-journal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Putting the agents under one roof · a build journal · halfspaces">
+<meta name="twitter:description" content="After eight months of adding agents and background jobs across two Mac minis, I spent three days rebuilding the setup around Slack, hard boundaries, and a plain list of what is still unproven.">
+<meta name="twitter:image" content="https://halfspaces.co/assets/og-journal.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-company.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --warm-white:#F4F5F2; --parchment:#EAECE7; --linen:#EAECE7; --stone:#CFD4CC;
+    --sage-wash:#DDE6D6; --blue-wash:#DDE8E3; --clay-wash:#F2DED5;
+    --charcoal:#16201B; --slate:#3C4842; --ash:#56605B;
+    --forest:#3E7A4E; --terracotta:#B23C1B; --slate-blue:#16201B;
+    --line:rgba(22,32,27,.14); --line-strong:rgba(22,32,27,.30);
+    --serif:"Source Serif 4",Georgia,serif;
+    --sans:"Source Sans 3",system-ui,-apple-system,sans-serif;
+    --nunito:"Nunito",ui-rounded,system-ui,sans-serif;
+    --measure:720px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{margin:0; font-family:var(--sans); color:var(--charcoal);
+    background:var(--warm-white); line-height:1.62; font-size:18px; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--measure); margin:0 auto; padding:0 22px}
+  a{color:var(--slate-blue); text-underline-offset:2px}
+
+  .skip-link{position:fixed; top:12px; left:12px; z-index:30; transform:translateY(-160%);
+    background:var(--charcoal); color:var(--warm-white); padding:10px 12px;
+    font:500 13px/1 var(--sans); text-decoration:none}
+  .skip-link:focus-visible{transform:translateY(0)}
+
+  .hs-top{width:min(1180px,100% - 64px);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;height:84px}
+  .hs-top img{height:30px;width:auto;display:block}
+  .hs-top nav{display:flex;gap:24px}
+  .hs-top nav a{color:var(--charcoal);font:600 16px/1 var(--nunito);padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .hs-top :focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+
+  header.masthead{padding:32px 0 14px}
+  .kicker{font-size:13px; color:var(--terracotta); margin:0 0 12px}
+  h1,h2,h3{font-weight:400}
+  h1,h2{font-family:var(--serif); letter-spacing:-.012em}
+  h1{font-size:clamp(34px,6.2vw,54px); line-height:1.05; margin:0 0 18px; font-variation-settings:"opsz" 130}
+  .standfirst{font-size:21px; color:var(--slate); margin:0 0 6px; max-width:32em}
+  .runmeta{font-size:13px; color:var(--ash); margin-top:20px}
+
+  article p{margin:0 0 20px}
+  h2{font-size:25px; line-height:1.18; margin:38px 0 14px; font-weight:500; font-variation-settings:"opsz" 60}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.82em; background:var(--linen); padding:1px 6px; border-radius:3px}
+
+  /* Responsive HTML architecture diagram: reflows cleanly on 390px phone and desktop */
+  figure.arch{margin:28px 0; padding:18px; border:1px solid var(--line); border-radius:4px; background:var(--warm-white)}
+  .arch-doors{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:10px}
+  .arch-box{border:1px solid var(--line-strong); border-radius:4px; padding:12px 14px; background:#fff}
+  .arch-box.dark{background:var(--charcoal); color:var(--warm-white); border-color:var(--charcoal)}
+  .arch-box.dark p{color:#CFD4CC}
+  .arch-box.blue{background:var(--blue-wash)}
+  .arch-box.green{background:var(--sage-wash); border-color:var(--forest)}
+  .arch-box.wall{background:var(--clay-wash); border-color:var(--terracotta)}
+  .arch-box.spine{background:var(--parchment); margin-top:10px}
+  .arch-t{font-weight:600; font-size:15px; line-height:1.25; margin:0 0 4px}
+  .arch-box.wall .arch-t{color:var(--terracotta)}
+  .arch-box p{font-size:14px; line-height:1.42; color:var(--slate); margin:0}
+  .arch-worlds{display:grid; grid-template-columns:1fr; gap:10px; align-items:stretch}
+  figure.arch figcaption{font-size:13px; color:var(--ash); margin-top:14px; line-height:1.45}
+
+  .footer-note{font-size:13px; color:var(--ash);
+    border-top:1px solid var(--line); padding:24px 0 80px; margin-top:44px}
+  .footer-note a{display:inline-flex;min-height:44px;align-items:center}
+
+  @media (min-width:640px){
+    .arch-doors{grid-template-columns:1fr 1.6fr}
+    .arch-worlds{grid-template-columns:1fr 0.95fr 1fr}
+  }
+  @media (max-width:860px){.hs-top{width:calc(100% - 32px);height:68px}.hs-top img{height:24px}}
+  @media (max-width:640px){body{font-size:17px} figure.arch{padding:14px}}
+  @media (max-width:380px){.hs-top nav{gap:14px}.hs-top nav a{font-size:15px}.hs-top img{height:22px}}
+</style>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip-link" href="#journal">Skip to content</a>
+<header class="hs-top">
+  <a href="/" aria-label="Halfspaces home"><img src="/assets/lockup.svg" alt="Halfspaces" width="131" height="30"></a>
+  <nav aria-label="Site"><a href="/nigel/">Work</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="journal">
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">Build journal</p>
+    <h1>Putting the agents under one roof</h1>
+    <p class="standfirst">After eight months of adding agents and scheduled jobs across two Mac minis, I spent three days tearing down the clutter and rebuilding the setup around Slack and real boundaries.</p>
+    <p class="runmeta">9&ndash;11 December 2026 &middot; sequel to <a href="/building-mrb">Building Mr. B</a> &middot; live across two Mac minis &middot; reviewed by Claude, Codex, and Grok</p>
+  </header>
+
+  <article>
+    <h2>Eleven jobs I had stopped using</h2>
+    <p>By December I had accumulated what people in this space like to call an "agentic ecosystem," which in practice meant eleven background jobs ticking away for tools I no longer checked, four bots crowded into one shared Slack channel, and an old permission hook that kept asking me to type <code>yes</code> before an agent could run routine local commands. It mostly worked; I just could not have told you what half of those jobs were still doing.</p>
+    <p>Some of the clutter was mine. My newsletter reader, <a href="/building-chatpulse">chatpulse</a>, still had five scheduled jobs running even though I had stopped reading its digests; I paused it until January and switched off six other retired jobs on the home Mac mini, leaving the standalone network self-heal, the morning brief, and the rest of my active automation running without it.</p>
+
+    <h2>Two machines, separated in code</h2>
+    <p>I wanted one remote front door for work (Slack, from my desk, laptop, or phone, plus iTerm2 when I want a direct terminal session) and a clear split behind it. My home Mac mini runs the build and research board, with Claude leading and Codex, Gemini, and Grok callable in the same thread. A second Mac mini runs <a href="/building-mrb">Mr. B</a>, my company chief of staff, handling client operations and engagement tracking.</p>
+    <p>Before this rebuild, the board bot was still sitting in a client room, and extra assistants were still sitting in our shared Slack channel. I removed the board bot from client channels, added a channel blocklist so it ignores events from the blocked client room, and cleared the shared channel down to just me, the board bot, and Mr. B. Mr. B's peer list was narrowed to match.</p>
+
+    <figure class="arch">
+      <div class="arch-doors">
+        <div class="arch-box blue">
+          <p class="arch-t">iTerm2 (direct terminal)</p>
+          <p>Interactive coding and deep sessions on the home Mac mini</p>
+        </div>
+        <div class="arch-box dark">
+          <p class="arch-t">Slack (remote front door)</p>
+          <p>Desktop, laptop, iPhone, voice notes, and file drops</p>
+        </div>
+      </div>
+      <div class="arch-worlds">
+        <div class="arch-box blue">
+          <p class="arch-t">Build and research board</p>
+          <p>Home Mac mini. Claude leads; Codex, Gemini, and Grok on call. File sandbox on Claude turns; staged note commits.</p>
+        </div>
+        <div class="arch-box wall">
+          <p class="arch-t">Boundary</p>
+          <p>Shared channel for both. Board bot removed from client rooms, with one also blocked in code; Claude's Slack workers are denied shell access to the ops machine.</p>
+        </div>
+        <div class="arch-box green">
+          <p class="arch-t">Company operations</p>
+          <p>Second Mac mini (Mr. B). Client rooms, hours tracking, client drafts, US$10/month capped fallback.</p>
+        </div>
+      </div>
+      <div class="arch-box spine">
+        <p class="arch-t">Shared backbone</p>
+        <p>Active client files live in Google Shared Drives across every device; shared notes sync through Git with a curated read-only export for Mr. B; a nightly read-only backup pulls from the ops Mac mini and restores the hours database into a temporary file to check it opens intact.</p>
+      </div>
+      <figcaption>How the two Mac minis sit behind Slack and iTerm2, separated by channel boundaries while sharing cloud files, curated notes, and a read-only nightly backup.</figcaption>
+    </figure>
+
+    <h2>Fewer permission prompts</h2>
+    <p>The old bridge asked me to type <code>yes</code> for routine local commands, which got irritating fast whenever I messaged it from my phone. Gemini rebuilt the Slack bridge into smaller modules and dropped that prompt hook so local work finishes on its own. To keep the home machine safe without me babysitting every command, Claude's Slack turns run inside a macOS file sandbox with no mail or calendar connectors and no Slack tokens in their environment. A live test tried five forbidden reads and writes, including credentials, SSH keys, and the bridge code; macOS blocked all five while letting normal workspace writes through.</p>
+    <p>That sandbox then stopped Claude from writing directly to my shared notes folder. So now Claude leaves a draft in a temporary holding folder, and once the turn finishes, the bridge checks the filename, saves it to the notes repo, pushes, and refreshes Mr. B's curated copy. Staged external posts and public-repo pushes use an <code>Approve / Edit / Drop</code> button card; approved private repos sync on their own. I tested the drop path and wrong-user blocks, and the first live approve click is still waiting for real use.</p>
+
+    <h2>Catching a wrong plan before running it</h2>
+    <p>The best catch came before we touched the second Mac mini. Gemini drafted the cleanup plan from stale notes; I read it and caught two basic errors straight away. It thought Mr. B was on a US$200/month subscription when he runs on US$20/month Plus, and it assumed client folders lived only on the second Mac mini when we had moved active client files into Google Shared Drives earlier that week. If I had waved that plan through, we would have built a second cloud storage setup on top of one I already pay for.</p>
+    <p>Because Gemini had missed both, I sent the revised plan to Claude and then to Codex for blind reviews. Between them they caught an active hours ledger we almost touched, a frozen rule in my agent charter, and seven fixes to the new backup script. I no longer run a major change that only one model has read.</p>
+
+    <h2>Mr. B's spend cap and backups</h2>
+    <p>Mr. B runs on a flat monthly subscription, with an OpenRouter fallback for the windows where he hits a usage limit. I kept his twenty-two helper model settings locked to the main subscription, capped the paid fallback key at US$10 a month with data training off and Zero Data Retention enabled on that fallback, and pointed the fallback ladder at Claude first and GPT second. One planned model failed when Mr. B pre-tested it live, so Mr. B changed the fallback order before restarting.</p>
+    <p>I also finally added an automated backup for the second Mac mini. Every night a read-only script pulls a snapshot to my home machine, skips credential files, restores the hours database into a temporary file to verify it opens cleanly, and keeps three generations. A separate check monitors that the backup stays fresh, flagging anything older than 48 hours.</p>
+
+    <h2>What is proven, and what is not</h2>
+    <p>At the end of the rebuild I had a fresh agent with no memory of our sessions re-run the test suite (84 automated tests across the bridge, the morning brief, and the backup tool) and audit Gemini's 19-row verification table against one rule: anything not proven live gets marked <code>NOT PROVEN</code>, never "done with caveats." It flagged three places where the table had been too generous.</p>
+    <p>I also moved thirty closed notes into an archive folder and cut the agent charter down to one page. Of the nineteen things I set out to prove across the three days, eight passed and eleven still say <code>NOT PROVEN</code>; some are waiting for normal use to trigger them, and two remain unproven because filesystem tests do not establish full network isolation.</p>
+
+    <h2>What AI did, and what it didn't</h2>
+    <p>Gemini led the rebuild and wrote the modular bridge, sandbox tests, and backup script; Claude, Codex, and Grok weighed in on the blind reviews and fallback choice, catching the ledger, charter, and backup fixes; Mr. B applied his own configuration updates on the second Mac mini. I decided what to pause and retire, caught the wrong billing and storage assumptions before we acted on them, set the spend cap myself, and kept the final rule on what counts as proven.</p>
+
+    <p class="footer-note"><a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
+  </article>
+</div>
+</main>
+</body>
+</html>
