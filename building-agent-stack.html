@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Putting the agents under one roof · a build journal · halfspaces</title>
-<meta name="description" content="After eight months of adding agents and background jobs across two Mac minis, I spent three days rebuilding the setup around Slack, hard boundaries, and a plain list of what is still unproven.">
+<meta name="description" content="After eight months of adding agents and background jobs across two Mac minis, I spent a week tearing down the clutter, putting real boundaries in code, and wiring a lean 12-hour sync around shared project logs.">
 <link rel="canonical" href="https://halfspaces.co/building-agent-stack">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Putting the agents under one roof · a build journal · halfspaces">
-<meta property="og:description" content="After eight months of adding agents and background jobs across two Mac minis, I spent three days rebuilding the setup around Slack, hard boundaries, and a plain list of what is still unproven.">
+<meta property="og:description" content="After eight months of adding agents and background jobs across two Mac minis, I spent a week tearing down the clutter, putting real boundaries in code, and wiring a lean 12-hour sync around shared project logs.">
 <meta property="og:url" content="https://halfspaces.co/building-agent-stack">
 <meta property="og:image" content="https://halfspaces.co/assets/og-journal.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Putting the agents under one roof · a build journal · halfspaces">
-<meta name="twitter:description" content="After eight months of adding agents and background jobs across two Mac minis, I spent three days rebuilding the setup around Slack, hard boundaries, and a plain list of what is still unproven.">
+<meta name="twitter:description" content="After eight months of adding agents and background jobs across two Mac minis, I spent a week tearing down the clutter, putting real boundaries in code, and wiring a lean 12-hour sync around shared project logs.">
 <meta name="twitter:image" content="https://halfspaces.co/assets/og-journal.png">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-company.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,8 +105,8 @@
   <header class="masthead">
     <p class="kicker">Build journal</p>
     <h1>Putting the agents under one roof</h1>
-    <p class="standfirst">After eight months of adding agents and scheduled jobs across two Mac minis, I spent three days tearing down the clutter and rebuilding the setup around Slack and real boundaries.</p>
-    <p class="runmeta">9&ndash;11 December 2026 &middot; sequel to <a href="/building-mrb">Building Mr. B</a> &middot; live across two Mac minis &middot; reviewed by Claude, Codex, and Grok</p>
+    <p class="standfirst">After eight months of adding agents and scheduled jobs across two Mac minis, I tore down the clutter, built hard boundaries between the two machines, and then solved the problem those walls created: keeping every agent in step without turning myself into a human router.</p>
+    <p class="runmeta">9&ndash;16 December 2026 &middot; sequel to <a href="/building-mrb">Building Mr. B</a> &middot; live across two Mac minis &middot; reviewed by Claude, Codex, and Grok</p>
   </header>
 
   <article>
@@ -116,7 +116,7 @@
 
     <h2>Two machines, separated in code</h2>
     <p>I wanted one remote front door for work (Slack, from my desk, laptop, or phone, plus iTerm2 when I want a direct terminal session) and a clear split behind it. My home Mac mini runs the build and research board, with Claude leading and Codex, Gemini, and Grok callable in the same thread. A second Mac mini runs <a href="/building-mrb">Mr. B</a>, my company chief of staff, handling client operations and engagement tracking.</p>
-    <p>Before this rebuild, the board bot was still sitting in a client room, and extra assistants were still sitting in our shared Slack channel. I removed the board bot from client channels, added a channel blocklist so it ignores events from the blocked client room, and cleared the shared channel down to just me, the board bot, and Mr. B. Mr. B's peer list was narrowed to match.</p>
+    <p>Before this rebuild, the board bot was still sitting in a client room, and extra assistants were still sitting in our shared Slack channel. I removed the board bot from client channels, added a channel blocklist so it ignores events from both client rooms in code, and cleared the shared channel down to just me, the board bot, and Mr. B. Mr. B's peer list was narrowed to match.</p>
 
     <figure class="arch">
       <div class="arch-doors">
@@ -132,11 +132,11 @@
       <div class="arch-worlds">
         <div class="arch-box blue">
           <p class="arch-t">Build and research board</p>
-          <p>Home Mac mini. Claude leads; Codex, Gemini, and Grok on call. File sandbox on Claude turns; staged note commits.</p>
+          <p>Home Mac mini. Claude leads day to day; Codex, Gemini, and Grok on call. File sandbox on Claude turns; staged note commits.</p>
         </div>
         <div class="arch-box wall">
           <p class="arch-t">Boundary</p>
-          <p>Shared channel for both. Board bot removed from client rooms, with one also blocked in code; Claude's Slack workers are denied shell access to the ops machine.</p>
+          <p>Shared channel for both. Board bot removed from client rooms and blocked from both in code; Claude's Slack workers are denied shell access to the ops machine.</p>
         </div>
         <div class="arch-box green">
           <p class="arch-t">Company operations</p>
@@ -145,9 +145,9 @@
       </div>
       <div class="arch-box spine">
         <p class="arch-t">Shared backbone</p>
-        <p>Active client files live in Google Shared Drives across every device; shared notes sync through Git with a curated read-only export for Mr. B; a nightly read-only backup pulls from the ops Mac mini and restores the hours database into a temporary file to check it opens intact.</p>
+        <p>Active client files live in Google Shared Drives across every device; each shared project keeps its own short per-agent daily log in Git alongside a single 20-line roster of project names and bot seats; a staggered 07:00 and 19:00 bridge carries safe headlines between the board and my cloud assistants through a fixed redaction filter; and a nightly read-only backup pulls from the ops Mac mini and restores the hours database into a temporary file to check it opens intact.</p>
       </div>
-      <figcaption>How the two Mac minis sit behind Slack and iTerm2, separated by channel boundaries while sharing cloud files, curated notes, and a read-only nightly backup.</figcaption>
+      <figcaption>How the two Mac minis sit behind Slack and iTerm2, separated by channel boundaries while sharing cloud files, project logs, a gated 12-hour bridge, and a read-only nightly backup.</figcaption>
     </figure>
 
     <h2>Fewer permission prompts</h2>
@@ -159,15 +159,23 @@
     <p>Because Gemini had missed both, I sent the revised plan to Claude and then to Codex for blind reviews. Between them they caught an active hours ledger we almost touched, a frozen rule in my agent charter, and seven fixes to the new backup script. I no longer run a major change that only one model has read.</p>
 
     <h2>Mr. B's spend cap and backups</h2>
-    <p>Mr. B runs on a flat monthly subscription, with an OpenRouter fallback for the windows where he hits a usage limit. I kept his twenty-two helper model settings locked to the main subscription, capped the paid fallback key at US$10 a month with data training off and Zero Data Retention enabled on that fallback, and pointed the fallback ladder at Claude first and GPT second. One planned model failed when Mr. B pre-tested it live, so Mr. B changed the fallback order before restarting.</p>
-    <p>I also finally added an automated backup for the second Mac mini. Every night a read-only script pulls a snapshot to my home machine, skips credential files, restores the hours database into a temporary file to verify it opens cleanly, and keeps three generations. A separate check monitors that the backup stays fresh, flagging anything older than 48 hours.</p>
+    <p>Mr. B runs on a flat monthly subscription, with an OpenRouter fallback for the windows where he hits a usage limit. I kept his twenty-two helper model settings locked to the main subscription, capped the paid fallback key at US$10 a month with training off and zero data retention on, and pointed the fallback ladder at Claude first and GPT second. One planned model failed when Mr. B pre-tested it live, so Mr. B changed the fallback order before restarting.</p>
+    <p>I also finally added an automated backup for the second Mac mini. Every night a read-only script pulls a snapshot to my home machine, skips credential files, restores the hours database into a temporary file to verify it opens cleanly, and keeps three generations. A separate check monitors that the backup stays fresh, flagging anything older than 48 hours. Before closing out the first pass, I moved thirty closed notes into an archive folder and cut the agent charter down to one page.</p>
+
+    <h2>Four days later: walls without a bridge</h2>
+    <p>Four days of normal work exposed what the clean walls had left unsolved. I do not sit in one app all day: I jump to whichever agent fits the moment. Over a single weekend, Codex shipped updates on a 3D property project while Claude's memory file for it stayed frozen two weeks in the past. Claude drafted an advisory plan under a working folder name while Mr. B spun up a separate client folder for the same engagement under the company's real name, so neither agent knew they were looking at the same job. Inside my cloud assistant app, I renamed my coaching bot and added two new specialist bots; on the home Mac mini, every local agent went on debating a phantom bot that no longer existed. The boundaries held; I had become the copy-paste bus between them.</p>
+    <p>When I asked Gemini, Claude, Codex, and Grok how to build a daily sharing session across the stack, our first design looked like an enterprise data pipeline: overnight scrapers, an event ledger, three security tiers, a synthesis model, and a two-week shadow run. A sharp friend pushed back and said the whole thing could be five times leaner. I sent that challenge back to all four models, and all four came back with the same answer: we were trying to synchronise agents when we should have been sharing the work.</p>
+
+    <h2>Sharing the work, not the agents</h2>
+    <p>Agents come and go; projects stay. Instead of scraping transcripts every night, each shared private repo now holds a tiny <code>log/</code> folder where Claude, Codex, Gemini, or Mr. B writes five to ten lines (what changed, what was decided, what is open, and where the full files sit) in its own dated file before closing, and pushes. The next agent pulls and reads on start. Public repos like this website are paired with a private twin folder, and a Git pre-commit guard refuses any <code>log/</code> file staged inside the public clone so internal notes can never slip onto the live site. One twenty-line <code>ROSTER.md</code> phone book lists every canonical project name, retired alias, and permanent bot seat; keying bot memory by seat instead of display name turns a future rename into a one-word edit.</p>
+    <p>The hardest piece was the cloud assistants, which keep their chats off my Macs. Rather than guessing what the platform allowed, I ran a ten-second live test: I dropped a canary code into one specialist bot's chat and asked my primary cloud assistant to quote it back. It returned the exact code and timestamp. That single check killed every per-bot script we had considered. One primary assistant now bridges the entire cloud group on a staggered 12-hour rhythm (<code>06:45</code> and <code>18:45</code> board template write, <code>07:00</code> and <code>19:00</code> cloud drop, <code>07:20</code> and <code>19:20</code> local gate and sync). The board's outbound brief sits in a read-only folder built from a fixed status template with zero client prose; the cloud drop lands in a separate folder, gets stripped of secret and money patterns, passes through the client-policy gate, and is wrapped as untrusted data. I also tightened what the cloud app can approve on its own, narrowed its housekeeping rule to Desktop and Downloads, and added one line to the 09:45 morning brief that flags any missing drop older than 14 hours or any unregistered bot or profile.</p>
 
     <h2>What is proven, and what is not</h2>
-    <p>At the end of the rebuild I had a fresh agent with no memory of our sessions re-run the test suite (84 automated tests across the bridge, the morning brief, and the backup tool) and audit Gemini's 19-row verification table against one rule: anything not proven live gets marked <code>NOT PROVEN</code>, never "done with caveats." It flagged three places where the table had been too generous.</p>
-    <p>I also moved thirty closed notes into an archive folder and cut the agent charter down to one page. Of the nineteen things I set out to prove across the three days, eight passed and eleven still say <code>NOT PROVEN</code>; some are waiting for normal use to trigger them, and two remain unproven because filesystem tests do not establish full network isolation.</p>
+    <p>At the end of the first rebuild I had a fresh agent with no memory of our sessions re-run the test suite and audit Gemini's 19-row verification table against one rule: anything not proven live gets marked <code>NOT PROVEN</code>, never "done with caveats." It flagged three places where the table had been too generous. After adding the 12-hour sync layer and its attack tests (secret and money redaction, two-way client-policy refusals, read-only permissions, public-repo log blocks, and drift detection), the automated suite stands at 100 passing tests: 32 on the bridge, 56 on the morning brief, 6 on the backup tool, and 6 on the new sync gate.</p>
+    <p>Of the original nineteen rebuild items, eight passed and eleven remain <code>NOT PROVEN</code> where live use has not yet tested them. On the new sync layer, the cross-bot canary read, the local gate, the pre-commit guard, and the morning brief dry-run are all proven; the first unattended 07:00 cloud drop and Mr. B's two new private repo clones are still waiting on live activation.</p>
 
     <h2>What AI did, and what it didn't</h2>
-    <p>Gemini led the rebuild and wrote the modular bridge, sandbox tests, and backup script; Claude, Codex, and Grok weighed in on the blind reviews and fallback choice, catching the ledger, charter, and backup fixes; Mr. B applied his own configuration updates on the second Mac mini. I decided what to pause and retire, caught the wrong billing and storage assumptions before we acted on them, set the spend cap myself, and kept the final rule on what counts as proven.</p>
+    <p>For this rebuild and sync extension, Gemini did most of the building, writing the modular bridge, sandbox tests, backup tool, and sync gate; Claude, Codex, and Grok ran blind cross-provider reviews at every stage, catching the hours ledger, the charter rules, the backup fixes, the staggered-clock race, and the split read-only folder before we built them; Mr. B applied his own configuration updates on the second Mac mini. I decided what to pause and retire, caught the wrong billing and storage assumptions before we acted on them, brought my friend's simplicity challenge back to the board, ran the live cloud canary test, set the spend cap and folder boundaries myself, and kept the final rule on what counts as proven.</p>
 
     <p class="footer-note"><a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
   </article>
