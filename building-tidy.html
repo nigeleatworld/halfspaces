@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Tidy · a build journal · halfspaces</title>
+<meta name="description" content="I wanted one key that sorts every window on my two screens into a grid. Claude built it, a second Mac tested it, and Codex and Gemini reviewed it before it touched my own desk.">
+<link rel="canonical" href="https://halfspaces.co/building-tidy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building Tidy · a build journal · halfspaces">
+<meta property="og:description" content="I wanted one key that sorts every window on my two screens into a grid. Claude built it, a second Mac tested it, and Codex and Gemini reviewed it before it touched my own desk.">
+<meta property="og:url" content="https://halfspaces.co/building-tidy">
+<meta property="og:image" content="https://halfspaces.co/assets/og-journal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building Tidy · a build journal · halfspaces">
+<meta name="twitter:description" content="I wanted one key that sorts every window on my two screens into a grid. Claude built it, a second Mac tested it, and Codex and Gemini reviewed it before it touched my own desk.">
+<meta name="twitter:image" content="https://halfspaces.co/assets/og-journal.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-company.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --warm-white:#F4F5F2; --parchment:#EAECE7; --linen:#EAECE7; --stone:#CFD4CC;
+    --sage-wash:#DDE6D6; --blue-wash:#DDE8E3; --clay-wash:#F2DED5;
+    --charcoal:#16201B; --slate:#3C4842; --ash:#56605B;
+    --forest:#3E7A4E; --terracotta:#B23C1B; --slate-blue:#16201B;
+    --line:rgba(22,32,27,.14); --line-strong:rgba(22,32,27,.30);
+    --serif:"Source Serif 4",Georgia,serif;
+    --sans:"Source Sans 3",system-ui,-apple-system,sans-serif;
+    --nunito:"Nunito",ui-rounded,system-ui,sans-serif;
+    --measure:720px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{margin:0; font-family:var(--sans); color:var(--charcoal);
+    background:var(--warm-white); line-height:1.62; font-size:18px; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--measure); margin:0 auto; padding:0 22px}
+  a{color:var(--slate-blue); text-underline-offset:2px}
+
+  .skip-link{position:fixed; top:12px; left:12px; z-index:30; transform:translateY(-160%);
+    background:var(--charcoal); color:var(--warm-white); padding:10px 12px;
+    font:500 13px/1 var(--sans); text-decoration:none}
+  .skip-link:focus-visible{transform:translateY(0)}
+
+  .hs-top{width:min(1180px,100% - 64px);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;height:84px}
+  .hs-top img{height:30px;width:auto;display:block}
+  .hs-top nav{display:flex;gap:24px}
+  .hs-top nav a{color:var(--charcoal);font:600 16px/1 var(--nunito);padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .hs-top :focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+
+  header.masthead{padding:32px 0 14px}
+  .kicker{font-size:13px; color:var(--terracotta); margin:0 0 12px}
+  h1,h2,h3{font-weight:400}
+  h1,h2{font-family:var(--serif); letter-spacing:-.012em}
+  h1{font-size:clamp(34px,6.2vw,54px); line-height:1.05; margin:0 0 18px; font-variation-settings:"opsz" 130}
+  .standfirst{font-size:21px; color:var(--slate); margin:0 0 6px; max-width:32em}
+  .runmeta{font-size:13px; color:var(--ash); margin-top:20px}
+
+  article p{margin:0 0 20px}
+  h2{font-size:25px; line-height:1.18; margin:38px 0 14px; font-weight:500; font-variation-settings:"opsz" 60}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.82em; background:var(--linen); padding:1px 6px; border-radius:3px}
+
+  /* Grid shapes Tidy picks on a 2560 x 1415 screen */
+  figure.grids{margin:28px 0; padding:18px; border:1px solid var(--line); border-radius:4px; background:#fff}
+  .grids-row{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .shape p{font-size:14px; color:var(--slate); margin:8px 0 0; line-height:1.3}
+  .scr{aspect-ratio:2560/1415; display:flex; flex-direction:column; gap:3px; padding:3px;
+    background:var(--charcoal); border-radius:2px}
+  .scr .r{flex:1; display:flex; gap:3px}
+  .scr .r i{flex:1; background:var(--blue-wash); border-radius:1px}
+  .scr .r i.hot{background:var(--clay-wash); outline:2px solid var(--terracotta); outline-offset:-2px}
+  figure.grids figcaption{font-size:13px; color:var(--ash); margin-top:14px; line-height:1.45}
+  @media (min-width:640px){ .grids-row{grid-template-columns:repeat(4,1fr)} }
+
+  .footer-note{font-size:13px; color:var(--ash);
+    border-top:1px solid var(--line); padding:24px 0 80px; margin-top:44px}
+  .footer-note a{display:inline-flex;min-height:44px;align-items:center}
+
+  @media (max-width:860px){.hs-top{width:calc(100% - 32px);height:68px}.hs-top img{height:24px}}
+  @media (max-width:640px){body{font-size:17px} figure.grids{padding:14px}}
+  @media (max-width:380px){.hs-top nav{gap:14px}.hs-top nav a{font-size:15px}.hs-top img{height:22px}}
+</style>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip-link" href="#journal">Skip to content</a>
+<header class="hs-top">
+  <a href="/" aria-label="Halfspaces home"><img src="/assets/lockup.svg" alt="Halfspaces" width="131" height="30"></a>
+  <nav aria-label="Site"><a href="/nigel/">Work</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="journal">
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">Build journal</p>
+    <h1>Building Tidy</h1>
+    <p class="standfirst">I use Magnet to snap windows into halves and thirds. I wanted one key that looks at everything open on my two screens and sorts it into a grid, so I asked Claude to build it, had it tested on a second Mac, and had two models from other companies review the code before it went anywhere near my own desk.</p>
+    <p class="runmeta">16&ndash;17 December 2026 &middot; on trial on my desk &middot; built by Claude, reviewed by Codex and Gemini</p>
+  </header>
+
+  <article>
+    <h2>What Magnet doesn&rsquo;t do</h2>
+    <p>I have used Magnet for years and it does its job well: a shortcut sends a window to the left half, a third or a corner. It has no view of the mess I already have. On a normal day there are eight to twelve windows open across a 5K screen and a portrait monitor, half of them overlapping, and Magnet needs me to place each one by hand.</p>
+    <p>So I wrote Claude one long message. I wanted something that knows what is already on screen and has a go at organising it, &ldquo;even if it means I see 8 or 12 different rectangles nicely stacked on my screen.&rdquo; When I make one window smaller, the window next door should move into the gap, and it should pick three across, four quadrants or twelve tiles on its own.</p>
+
+    <h2>What one key does</h2>
+    <p>Press Ctrl+Option+Cmd+T and Tidy finds every window on the desktop I&rsquo;m looking at. Every window stays on whichever monitor it mostly sits on, and Tidy picks a grid to fit the count on each screen. The app I used last goes top left, and windows from the same app sit together.</p>
+    <figure class="grids">
+      <div class="grids-row">
+        <div class="shape"><div class="scr" aria-hidden="true"><div class="r"><i class="hot"></i><i></i><i></i></div></div><p>3 windows: 3 across</p></div>
+        <div class="shape"><div class="scr" aria-hidden="true"><div class="r"><i class="hot"></i><i></i></div><div class="r"><i></i><i></i></div></div><p>4 windows: 2 by 2</p></div>
+        <div class="shape"><div class="scr" aria-hidden="true"><div class="r"><i class="hot"></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div></div><p>12 windows: 3 rows of 4</p></div>
+        <div class="shape"><div class="scr" aria-hidden="true"><div class="r"><i class="hot"></i><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p>16 windows: 5, 5 and 6</p></div>
+      </div>
+      <figcaption>The grids Tidy picks on my 5K screen, taken from its tests. The window I used last goes top left (outlined); on a portrait screen, two or three windows stack top to bottom.</figcaption>
+    </figure>
+    <p>Then it checks where each window landed. Some apps refuse to go below a certain size. Tidy remembers the smallest size each window will accept and plans again so they fit without overlapping.</p>
+    <p>After that the grid looks after itself. Dragging a window edge pulls the neighbour into the space. Close or minimise one and the remaining windows expand to cover the hole. Dragging one window onto another swaps them. A second key gives one window most of the screen with the others in a strip beside it, and a third undoes the last change, up to twenty steps back.</p>
+
+    <h2>Testing it somewhere else first</h2>
+    <p>I didn&rsquo;t want a half-built program moving my own windows around, so Claude tested it on my second Mac mini. It wrote a small app that opens twelve or sixteen plain numbered windows, one of them deliberately stubborn and unable to go smaller than 700 by 450 pixels. A script then ran through my usual actions over the local network: tidying, tidying again, shrinking a window, closing one, minimising one, dragging one onto another, focusing, and undoing everything. After each main step it drew a picture of where every window had really landed.</p>
+    <p>The first full run passed 15 of 23 checks. The worst failure came from the stubborn window. Tidy was learning minimum sizes per app, so once that one window refused to shrink, it assumed all twelve test windows had the same floor and the grid fell apart. Changing it to remember sizes per window fixed that.</p>
+
+    <h2>Two reviewers from other companies</h2>
+    <p>When Claude thought it was done, I had OpenAI&rsquo;s Codex read the code. Its first verdict was do not ship, with seventeen findings. One I would never have thought of: when an app was too busy to answer, Tidy took that to mean the window had closed and gave its tile away. A window now leaves the grid only on a clear signal that it has gone.</p>
+    <p>Google&rsquo;s Gemini found that Tidy and Magnet fought each other. A Magnet shortcut on a tiled window looked to Tidy like a huge resize, so it squashed every other window to make room. Claude changed the rule: if a window moves while nobody is holding the mouse, Tidy assumes Magnet put it there and leaves it where Magnet left it. Its tile stays open and nothing else shifts. When Magnet&rsquo;s Restore puts it back, Tidy takes it in again.</p>
+    <p>Each reviewer had two rounds, and the bugs they found either went into fixes or onto a short list of known limits. With a Magnet snap and Restore added to the test script, the last runs on the test Mac passed all 31 checks with twelve windows and again with sixteen, sorting sixteen windows in 79 milliseconds.</p>
+
+    <h2>First night on my desk</h2>
+    <p>I turned it on at about one in the morning. Five windows across both screens sorted in under half a second, slower than on the test Mac because real apps like Chrome and Slack take longer to move. I closed one and the others filled the space. A minute later my terminal dropped out of the grid. Tidy&rsquo;s log and a readout of its window positions showed why: iTerm had widened itself by 16 pixels, as terminals do to fit whole characters, and the new Magnet rule read that as a shortcut. Small adjustments an app makes to its own size now stay in the tile. That fix is in, with unit tests built from the real window coordinates.</p>
+
+    <h2>What it doesn&rsquo;t do yet</h2>
+    <p>New windows join only when I press the key. It sorts the desktop I&rsquo;m looking at and leaves my other Spaces alone. It isn&rsquo;t signed for anyone else&rsquo;s Mac, so there is nothing to download. A few minutes at one in the morning proves very little. I&rsquo;ll know it works if I&rsquo;m still pressing it in two weeks instead of reaching for Magnet.</p>
+
+    <h2>What AI did, and what it didn&rsquo;t</h2>
+    <p>Claude wrote all of it: the app, the test windows, the test script, the pictures and every fix. Codex and Gemini reviewed the code, two rounds each. I described what bugged me about Magnet and what I wanted instead, named it, chose to test it on a second machine before my own, gave it permission to move windows on both Macs, and ran it on my own desk, where its log turned up the terminal problem.</p>
+
+    <p class="footer-note"><a href="/nigel/">Back to Nigel&rsquo;s work</a></p>
+  </article>
+</div>
+</main>
+</body>
+</html>
