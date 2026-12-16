@@ -17,75 +17,26 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://halfspaces.co/assets/og-company.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* Same tokens and furniture as the company page; one reading column. */
-:root {
-    --paper: #F4F5F2; --ink: #16201B; --muted: #4C5952; --line: rgba(22, 32, 27, 0.14);
-    --gold: #E2A019;
-    --sans: "Nunito", ui-rounded, system-ui, sans-serif;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 var(--sans); }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.wrap { width: min(1180px, 100% - 64px); margin-inline: auto; }
-.top { display: flex; justify-content: space-between; align-items: center; height: 84px; }
-.top img { height: 30px; width: auto; display: block; }
-.top .contact { font-weight: 600; font-size: 16px; padding: 10px 0; text-underline-offset: 4px; }
-.top .links { display: flex; gap: 24px; }
-@media (max-width: 380px) { .top .links { gap: 14px; } .top .contact { font-size: 15px; } .top img { height: 22px; } }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; }
-.btn:hover { background: #26352D; }
-
-.essay { max-width: 680px; padding: 48px 0 72px; }
-.essay .kicker { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--muted); }
-.essay h1 { margin: 0; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.02; letter-spacing: -0.025em; font-weight: 800; text-wrap: balance; }
-.essay .lede { margin: 26px 0 0; font-size: clamp(22px, 2.4vw, 27px); line-height: 1.35; text-wrap: pretty; }
-.essay p { margin: 22px 0 0; font-size: 20px; line-height: 1.6; text-wrap: pretty; }
-.sign { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
-.sign img { width: 64px; height: 78px; object-fit: cover; border-radius: 4px; }
-.sign p { margin: 0; font-size: 18px; line-height: 1.4; }
-.sign small { display: block; color: var(--muted); font-size: 16px; }
-.essay .more { display: inline-block; margin-top: 18px; padding: 6px 0; font-weight: 600; font-size: 18px; text-underline-offset: 3px; }
-
-.cta { border-top: 1px solid var(--line); padding: 56px 0 72px; }
-.cta h2 { margin: 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; max-width: 20ch; }
-.cta p { margin: 14px 0 26px; color: var(--muted); max-width: 46ch; }
-
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 15px; color: var(--muted); }
-footer p { margin: 0 0 8px; }
-footer a { display: inline-block; padding: 6px 0; }
-
-@media (max-width: 860px) {
-    .wrap { width: calc(100% - 32px); }
-    .top { height: 68px; } .top img { height: 24px; }
-    .essay { padding-top: 28px; }
-    .essay p { font-size: 18px; }
-    .cta .btn { width: 100%; }
-}
-.essay h2 { margin: 40px 0 0; font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
-.essay h2 + p { margin-top: 10px; }
-.essay .updated { margin-top: 36px; font-size: 16px; color: var(--muted); }
-</style>
+<link rel="stylesheet" href="/other-half.css">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 </head>
-<body>
-
-<header class="wrap top">
-    <a href="/" aria-label="Halfspaces home"><img src="/assets/lockup.svg" alt="Halfspaces" width="131" height="30"></a>
-    <nav class="links" aria-label="Site"><a class="contact" href="/nigel/">Work</a><a class="contact" href="/about/">About</a><a class="contact" href="mailto:nigel@halfspaces.co?subject=Privacy%20question">Contact</a></nav>
+<body class="reading">
+<a class="skip" href="#article">Skip to content</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a href="/" aria-label="Halfspaces home"><img class="logo" src="/assets/lockup.svg" alt="Halfspaces" width="159" height="36"></a>
+    <nav aria-label="Main">
+      <a href="/#how">How it works</a><a href="/nigel/">Work</a><a href="/about/">About</a>
+      <a class="btn small" href="/#contact">Contact</a>
+    </nav>
+  </div>
 </header>
-
-<main>
+<main id="article">
     <article class="wrap">
         <div class="essay">
             <p class="kicker">Privacy</p>
             <h1>How we handle your information</h1>
-            <p class="lede">This site has no forms or sign-ups. We count visits using Cloudflare Web Analytics, without tracking cookies. The only way to reach us through the site is email.</p>
+            <p class="lede">The quote and time calculators and your message draft work in your browser. We receive your message only if you send us an email. We count visits using Cloudflare Web Analytics, without tracking cookies.</p>
 
             <h2>What we get</h2>
             <p>If you email us, we get your email address, any name you give and whatever you put in your message. Please send only what we need to understand your enquiry, and if it mentions other people, such as your staff or customers, make sure you&rsquo;re allowed to share it.</p>
@@ -94,7 +45,7 @@ footer a { display: inline-block; padding: 6px 0; }
             <p>We use your enquiry to reply to you and, if we work together, to manage that work. We don&rsquo;t use it for marketing, and we don&rsquo;t sell it or share it with anyone except the services below, or when the law requires it.</p>
 
             <h2>Services that handle it</h2>
-            <p>Cloudflare hosts this site and Google Fonts supplies its fonts, so when you visit, your browser connects to both and sends them technical details such as your IP address. Our email runs on Google Workspace. These services may process data outside Singapore.</p>
+            <p>Cloudflare hosts this site. Some pages load fonts from Google Fonts. Your browser shares technical details such as your IP address with the services it connects to. Our email runs on Google Workspace. These services may process data outside Singapore.</p>
 
             <h2>Counting visits</h2>
             <p>We count visits with Cloudflare Web Analytics. When a page loads, your browser sends Cloudflare the page&rsquo;s full web address, the page that linked you here (when your browser shares it), your browser and operating system details, performance details such as loading times and memory use, and a random code for that one page load. It sets no cookies and doesn&rsquo;t use your browser&rsquo;s storage. What we see is a dashboard of totals, such as visits, page views and countries.</p>
@@ -108,7 +59,7 @@ footer a { display: inline-block; padding: 6px 0; }
             <h2>Your questions and requests</h2>
             <p>To see the personal data we hold about you, have it corrected, or withdraw your consent, email our Data Protection Officer, Nigel Lin, at <a href="mailto:nigel@halfspaces.co?subject=Privacy%20request">nigel@halfspaces.co</a>. The same address takes questions, complaints and requests for our data protection policies. If withdrawing consent means we can&rsquo;t reply or carry on the work, we&rsquo;ll tell you.</p>
 
-            <p class="updated">Halfspaces Pte Ltd, Singapore. Last updated 12 November 2026.</p>
+            <p class="updated">Halfspaces Pte Ltd, Singapore. Last updated 13 December 2026.</p>
         </div>
     </article>
 </main>
@@ -116,7 +67,7 @@ footer a { display: inline-block; padding: 6px 0; }
 <footer>
     <div class="wrap">
         <p>Halfspaces Pte Ltd &middot; Singapore &middot; &copy; 2026</p>
-        <p><a href="/">Halfspaces home</a> &middot; <a href="/about/">About</a> &middot; <a href="/nigel/">Nigel&rsquo;s portfolio</a> &middot; <a href="/privacy/">Privacy</a></p>
+        <nav aria-label="Footer"><a href="/">Halfspaces home</a> <a href="/about/">About</a> <a href="/nigel/">Nigel&rsquo;s portfolio</a> <a href="/privacy/">Privacy</a></nav>
     </div>
 </footer>
 

@@ -41,3 +41,13 @@ CONTEXT.md
 # local emulator state
 .wrangler/
 node_modules/
+
+# Other half artwork and locally hosted type
+!assets/type/
+!assets/type/*.woff2
+!assets/type/*-license.txt
+!assets/og-other-half.jpg
+!assets/evening-office.jpg
+!assets/evening-home.jpg
+!assets/nigel-cream.jpg
+!assets/nigel-cream-small.jpg

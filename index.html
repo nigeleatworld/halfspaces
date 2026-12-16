@@ -14,24 +14,6 @@
     forwardPortfolioLink();
 })();
 </script>
-<title>Halfspaces | We help businesses run smoother</title>
-<meta name="description" content="Halfspaces helps businesses run smoother and gives them their time back, so they can do more. Common sense, vigorously applied.">
-<link rel="icon" href="/assets/favicon-company.svg" type="image/svg+xml">
-<link rel="canonical" href="https://halfspaces.co/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Halfspaces">
-<meta property="og:title" content="Halfspaces | We help businesses run smoother">
-<meta property="og:description" content="We help businesses run smoother and give them their time back, so they can do more. Common sense, vigorously applied.">
-<meta property="og:url" content="https://halfspaces.co/">
-<meta property="og:image" content="https://halfspaces.co/assets/og-company.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Halfspaces: we help businesses run smoother. A working day drawn as a bar, with the evening handed back.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Halfspaces | We help businesses run smoother">
-<meta name="twitter:description" content="We help businesses run smoother and give them their time back, so they can do more. Common sense, vigorously applied.">
-<meta name="twitter:image" content="https://halfspaces.co/assets/og-company.png">
-<meta name="twitter:image:alt" content="Halfspaces: we help businesses run smoother. A working day drawn as a bar, with the evening handed back.">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -44,853 +26,275 @@
     "founder": { "@type": "Person", "name": "Nigel Lin", "url": "https://halfspaces.co/nigel/" }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-    --paper: #F4F5F2; --ink: #16201B; --muted: #4C5952; --line: rgba(22, 32, 27, 0.14);
-    --gold: #E2A019; --warm: #F1E2BC;
-    --screen: #FFFFFF; --ui: #67716C; --ui-line: #E7E9E6; --ok: #2B7D50;
-    --sans: "Nunito", ui-rounded, system-ui, sans-serif;
-    --ease: cubic-bezier(.2, .8, .2, 1);
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 var(--sans); }
-a { color: inherit; }
-button, input { font: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.wrap { width: min(1180px, 100% - 64px); margin-inline: auto; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; transition: transform .15s ease, background-color .2s ease; }
-.btn:hover { background: #26352D; }
-.btn:active { transform: scale(.97); }
-.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.btn-line:hover { background: rgba(22, 32, 27, .06); }
-.btn svg { width: 18px; height: 18px; }
-
-.contact-address { display: block; font-size: 16px; color: var(--muted); overflow-wrap: anywhere; }
-.payoff .contact-address { margin-top: 12px; }
-
-/* Header */
-.top { display: flex; justify-content: space-between; align-items: center; height: 84px; }
-.top img { height: 30px; width: auto; display: block; }
-.top .contact { font-weight: 600; font-size: 16px; padding: 10px 0; text-underline-offset: 4px; }
-.top .links { display: flex; gap: 24px; }
-@media (max-width: 380px) { .top .links { gap: 14px; } .top .contact { font-size: 15px; } .top img { height: 22px; } }
-
-/* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: center; padding: 36px 0 72px; }
-.hero h1 { margin: 0; font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -0.025em; font-weight: 800; max-width: 12ch; }
-.hero .sub { margin: 22px 0 0; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.35; text-wrap: balance; }
-.hero .how { margin: 22px 0 0; color: var(--muted); max-width: 46ch; }
-.hero .how strong { color: var(--ink); }
-.hero .act { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; }
-.hero .note { width: 100%; color: var(--muted); font-size: 16px; }
-
-.lock { width: 360px; height: 540px; border-radius: 46px; background: #0F1512; padding: 7px; box-shadow: 0 24px 48px -30px rgba(22, 32, 27, .45); }
-.lock-screen { position: relative; height: 100%; border-radius: 40px; overflow: hidden; background: radial-gradient(120% 80% at 30% 0%, #3A4A40 0%, #1A2420 55%, #111814 100%); color: #F4F5F2; padding: 56px 14px 14px; display: flex; flex-direction: column; }
-.lock-screen .notes { margin-top: auto; margin-bottom: 8px; }
-.lock-time { text-align: center; font: 700 64px/1 var(--sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.lock-date { text-align: center; font-size: 15px; opacity: .8; margin-top: 6px; }
-.notes { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 8px; }
-.notes a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 11px 12px; border-radius: 18px; background: rgba(244, 245, 242, .14); backdrop-filter: blur(10px); text-decoration: none; color: inherit; transition: background-color .2s ease, transform .5s var(--ease), opacity .5s ease; }
-.notes a:hover { background: rgba(244, 245, 242, .22); }
-.notes .av { width: 30px; height: 30px; border-radius: 9px; background: rgba(244, 245, 242, .9); color: var(--ink); font: 700 11px/30px var(--sans); text-align: center; }
-.notes b { display: flex; justify-content: space-between; font-size: 13px; }
-.notes b small { font-weight: 400; opacity: .7; font-family: var(--sans); }
-.notes p { margin: 1px 0 0; font-size: 13px; line-height: 1.35; opacity: .92; }
-.js .notes li { opacity: 0; transform: translateY(-14px); transition: opacity .5s ease, transform .6s var(--ease); }
-.js .notes li.in { opacity: 1; transform: none; }
-.lock-cap { margin: 14px 0 0; text-align: center; font: 400 13px/1.3 var(--sans); color: var(--muted); }
-
-/* Moments intro + meter */
-.intro { padding: 64px 0 26px; border-top: 1px solid var(--line); }
-.intro h2 { margin: 14px 0 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; font-weight: 800; max-width: 16ch; }
-.intro p { margin: 16px 0 0; color: var(--muted); max-width: 52ch; }
-
-.meter { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.meter .wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; height: 64px; }
-.meter .label { font-weight: 700; font-size: 16px; white-space: nowrap; }
-.meter output { font-variant-numeric: tabular-nums; }
-.track { position: relative; height: 8px; border-radius: 0; background: #E3E6E1; overflow: hidden; }
-.track i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--gold); border-radius: 0; transition: width .6s var(--ease); }
-.track::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), var(--paper) calc(25% - 2px) 25%); }
-.meter .note { font: 400 13px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
-.meter .sm { display: none; }
-
-/* Moments: the day as a timeline */
-.moments { padding: 8px 0 40px; }
-.moment { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) 340px; grid-template-areas: "time copy device" "time actions device"; grid-template-rows: auto 1fr; column-gap: 48px; padding: 52px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-@media (min-width: 861px) { .device-wrap .phone, .device-wrap .laptop { zoom: .9; } }
-.moment.wide { grid-template-columns: 150px minmax(0, 1fr) 520px; }
-.moments > .moment:first-child { border-top: 0; }
-.bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 11px 12px 18px; border-top: 1px solid var(--ui-line); background: #FAFAF9; font-size: 11.5px; color: var(--ui); transition: opacity .3s ease; }
-.bar .on { color: var(--ink); font-weight: 700; }
-.composer { position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 10px 14px; border-radius: 20px; background: #F2F4F1; color: var(--ui); font-size: 13px; transition: opacity .3s ease; }
-.moment.done .bar, .moment.done .composer { opacity: 0; }
-.when { grid-area: time; }
-.when b { display: inline-block; font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; padding: 4px 6px; margin-left: -6px; border-radius: 3px; transition: background-color .4s ease .6s; }
-.when span { display: block; margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.35; }
-.moment.done .when b { background: var(--gold); }
-.copy { grid-area: copy; }
-.actions { grid-area: actions; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
-.device-wrap { grid-area: device; }
-.moment:not(.done) .device-wrap { cursor: pointer; }
-.ask { margin: 0; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; max-width: 19ch; }
-.who { margin-top: 10px; color: var(--muted); font-size: 16px; }
-.states { display: grid; margin-top: 22px; max-width: 44ch; }
-.states > div { grid-area: 1 / 1; }
-.states p { margin: 0; }
-.state-after { visibility: hidden; }
-.moment.done .state-before { visibility: hidden; transition: visibility 0s .55s; }
-.moment.done .state-after { visibility: visible; animation: rise .5s var(--ease) .55s both; }
-.gain { font-weight: 800; }
-.fix { min-height: 52px; font-size: 18px; padding: 0 30px; }
-.skip, .again, .undo { background: none; border: 0; padding: 12px 4px; color: inherit; opacity: .78; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 16px; }
-.again, .skipped-note { display: none; }
-.moment.done .fix, .moment.done .skip { display: none; }
-.moment.done .again { display: inline-block; }
-.moment.skipped { grid-template-areas: "time copy" "time actions"; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto; padding: 28px 0; color: var(--muted); }
-.moment.skipped .device-wrap, .moment.skipped .states, .moment.skipped .who, .moment.skipped .fix, .moment.skipped .skip { display: none; }
-.moment.skipped .when b { font-size: 24px; }
-.moment.skipped .ask { font-size: 22px; max-width: none; }
-.moment.skipped .actions { margin-top: 6px; }
-.moment.skipped .skipped-note { display: inline; }
-
-/* Phone */
-.phone { width: 340px; height: 540px; border-radius: 44px; background: #0F1512; padding: 7px; box-shadow: 0 24px 48px -30px rgba(22, 32, 27, .4); }
-.screen { position: relative; height: 100%; border-radius: 37px; background: var(--screen); color: var(--ink); overflow: hidden; font-size: 14px; }
-.status { display: flex; justify-content: space-between; padding: 14px 24px 0; font: 600 13px/1 var(--sans); }
-.appbar { padding: 20px 18px 12px; border-bottom: 1px solid var(--ui-line); display: flex; gap: 10px; align-items: center; }
-.appbar small { display: block; color: var(--ui); font-size: 12px; }
-.appbar h3 { margin: 1px 0 0; font-size: 18px; }
-.appbar .av { width: 34px; height: 34px; border-radius: 50%; background: #DCE6F0; color: #24476B; font: 700 12px/34px var(--sans); text-align: center; flex: none; }
-.banner { position: absolute; left: 10px; right: 10px; top: 46px; z-index: 3; display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 11px 12px; border-radius: 18px; background: #F6F6F3; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(calc(-100% - 60px)); transition: transform .6s var(--ease), opacity .35s ease; }
-.banner .av { width: 30px; height: 30px; border-radius: 50%; background: #CFE3D6; color: #1F5136; font: 700 11px/30px var(--sans); text-align: center; }
-.banner b { font-size: 13px; }
-.banner b small { color: var(--ui); font-weight: 400; margin-left: 6px; }
-.banner p { margin: 1px 0 0; font-size: 13px; line-height: 1.35; }
-.banner.show { opacity: 1; transform: none; }
-.banner.is-sent .av { background: var(--ink); color: var(--paper); }
-
-/* m1: quote files merge into one quote */
-.files { list-style: none; margin: 0; padding: 6px 12px; }
-.file { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 11px 8px; border-bottom: 1px solid var(--ui-line); background: var(--screen); transition: transform .5s var(--ease), opacity .3s ease .25s; }
-.file .ico { width: 34px; height: 42px; border-radius: 6px; background: #F1D9D2; color: #A2412B; font: 700 9px/42px var(--sans); text-align: center; }
-.file b { display: block; font-weight: 600; font-size: 13.5px; line-height: 1.3; word-break: break-word; }
-.file span { color: var(--ui); font-size: 12px; }
-.moment.done .file { opacity: 0; }
-.moment.done .file:nth-child(1) { transform: translateY(150px) scale(.86); }
-.moment.done .file:nth-child(2) { transform: translateY(110px) scale(.86); }
-.moment.done .file:nth-child(3) { transform: translateY(70px) scale(.86); }
-.moment.done .file:nth-child(4) { transform: translateY(30px) scale(.86); }
-.card { position: absolute; left: 18px; right: 18px; top: 126px; padding: 16px; border-radius: 18px; border: 1px solid var(--ui-line); background: var(--screen); box-shadow: 0 12px 24px -16px rgba(22, 32, 27, .4); opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .35s ease .3s, transform .45s var(--ease) .3s; }
-.moment.done .card { opacity: 1; transform: none; }
-.card .row { display: flex; justify-content: space-between; align-items: center; }
-.card h4 { margin: 0; font-size: 16px; }
-.card .v { font: 600 12px/1 var(--sans); background: var(--ink); color: var(--paper); padding: 5px 8px; border-radius: 6px; }
-.dots { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
-.dots li { display: flex; gap: 8px; align-items: baseline; }
-.dots li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); transform: translateY(-1px); }
-.hist { margin-top: 16px; border-top: 1px solid var(--ui-line); padding-top: 12px; display: grid; gap: 9px; font-size: 12.5px; }
-.hist .h { font: 500 11px/1 var(--sans); color: var(--ui); text-transform: uppercase; letter-spacing: .06em; }
-.hist div { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .35s var(--ease); }
-.hist b { font: 600 12px/1 var(--sans); }
-.hist em { font-style: normal; font-weight: 600; color: var(--ok); font-size: 11.5px; }
-.hist .old { color: var(--ui); }
-.moment.done .hist div { opacity: 1; transform: none; }
-.moment.done .hist div:nth-of-type(3) { transition-delay: .45s; }
-.moment.done .hist div:nth-of-type(2) { transition-delay: .55s; }
-.moment.done .hist div:nth-of-type(1) { transition-delay: .65s; }
-.pill { margin-top: 14px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #F2F4F1; font: 600 12.5px/1 var(--sans); }
-.pill svg { width: 16px; height: 16px; }
-.reply { position: absolute; left: 18px; right: 40px; bottom: 22px; display: flex; gap: 8px; align-items: flex-end; opacity: 0; transform: translateY(10px); transition: opacity .4s ease 1.7s, transform .5s var(--ease) 1.7s; }
-.reply .av { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #CFE3D6; color: #1F5136; font: 700 10px/26px var(--sans); text-align: center; }
-.reply p { margin: 0; padding: 9px 12px; border-radius: 16px 16px 16px 4px; background: #EEF0ED; font-size: 13px; }
-.moment.done .reply { opacity: 1; transform: none; }
-
-/* m2: supplier chase becomes an order sheet */
-.t2 { display: none; } .moment.done .t1 { display: none; } .moment.done .t2 { display: inline; }
-.chat { padding: 14px 14px 0; display: grid; gap: 10px; transition: opacity .3s ease, transform .5s var(--ease); }
-.day { justify-self: center; font: 500 11px/1 var(--sans); color: var(--ui); background: #F2F4F1; padding: 5px 8px; border-radius: 8px; }
-.out { justify-self: end; max-width: 82%; background: #DDF2E2; padding: 9px 12px 7px; border-radius: 16px 16px 4px 16px; font-size: 13px; line-height: 1.35; }
-.out small { display: block; text-align: right; color: #5C6661; font-size: 10.5px; margin-top: 3px; }
-.moment.done .chat { opacity: 0; transform: translateX(-30px); }
-.orders { position: absolute; left: 14px; right: 14px; top: 108px; display: grid; gap: 8px; }
-.orders .oh { opacity: 0; transition: opacity .3s ease .25s; display: flex; justify-content: space-between; font: 500 11px/1 var(--sans); color: var(--ui); text-transform: uppercase; letter-spacing: .06em; padding: 4px 4px 2px; }
-.order { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--ui-line); background: var(--screen); opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .45s var(--ease); }
-.order b { font-size: 14px; } .order span { color: var(--ui); font-size: 12px; }
-.chip { align-self: center; grid-row: span 2; font: 600 11.5px/1 var(--sans); padding: 6px 9px; border-radius: 999px; background: #DCEFE3; color: var(--ok); white-space: nowrap; }
-.chip.wait { background: #F0F1EE; color: var(--ui); }
-.moment.done .order, .moment.done .orders .oh { opacity: 1; transform: none; }
-.moment.done .order:nth-child(2) { transition-delay: .3s; } .moment.done .order:nth-child(3) { transition-delay: .4s; } .moment.done .order:nth-child(4) { transition-delay: .5s; }
-.toast { position: absolute; left: 14px; right: 14px; bottom: 18px; display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: var(--ink); color: var(--paper); font-size: 13px; opacity: 0; transform: translateY(16px); transition: opacity .35s ease 1.3s, transform .5s var(--ease) 1.3s; }
-.toast svg { width: 18px; height: 18px; flex: none; color: #7FD3A0; }
-.moment.done .toast { opacity: 1; transform: none; }
-
-/* m3: three windows become one form */
-.laptop { width: 520px; }
-.lid { border-radius: 18px 18px 6px 6px; background: #0F1512; padding: 12px 12px 14px; box-shadow: 0 24px 48px -30px rgba(22, 32, 27, .35); }
-.desk { position: relative; height: 330px; border-radius: 6px; background: #EEF1F4; overflow: hidden; color: var(--ink); font-size: 12.5px; }
-.base { height: 14px; margin: 0 -18px; border-radius: 0 0 16px 16px; background: linear-gradient(#C9CEC9, #AEB4AF); }
-.win { position: absolute; width: 250px; border-radius: 10px; background: var(--screen); box-shadow: 0 10px 24px -12px rgba(22, 32, 27, .45); border: 1px solid #DDE1DE; transition: transform .55s var(--ease), opacity .35s ease .2s; }
-.win header { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--ui-line); font-weight: 700; font-size: 12px; }
-.win header i { width: 8px; height: 8px; border-radius: 50%; background: #D9DDDA; }
-.win dl { margin: 0; padding: 8px 10px 10px; display: grid; grid-template-columns: 64px 1fr; gap: 5px 8px; }
-.win dt { color: var(--ui); } .win dd { margin: 0; font-weight: 600; }
-.w1 { left: 16px; top: 16px; } .w2 { left: 130px; top: 70px; } .w3 { left: 250px; top: 126px; }
-.caret::after { content: ""; display: inline-block; width: 1.5px; height: 13px; margin-left: 1px; background: var(--ink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-.moment.done .w1 { transform: translate(40px, 40px) scale(.8); opacity: 0; }
-.moment.done .w2 { transform: translate(-70px, -10px) scale(.8); opacity: 0; }
-.moment.done .w3 { transform: translate(-190px, -70px) scale(.8); opacity: 0; }
-.form { position: absolute; left: 18px; top: 22px; width: 250px; border-radius: 12px; background: var(--screen); border: 1px solid #DDE1DE; box-shadow: 0 14px 28px -16px rgba(22, 32, 27, .45); opacity: 0; transform: scale(.96); transition: opacity .35s ease .35s, transform .45s var(--ease) .35s; }
-.form header { padding: 10px 12px; border-bottom: 1px solid var(--ui-line); font-weight: 700; font-size: 13px; }
-.form header small { display: block; margin-top: 3px; font-weight: 500; font-size: 11.5px; color: var(--ui); }
-.form dl { margin: 0; padding: 10px 12px 12px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 8px; }
-.form dt { color: var(--ui); } .form dd { margin: 0; font-weight: 600; }
-.sent { position: absolute; left: 290px; right: 16px; top: 34px; display: grid; gap: 10px; }
-.sent div { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: center; padding: 10px; border-radius: 10px; background: var(--screen); border: 1px solid #DDE1DE; font-size: 12px; line-height: 1.3; opacity: 0; transform: translateX(-12px); transition: opacity .3s ease, transform .4s var(--ease); }
-.sent svg { width: 22px; height: 22px; color: var(--ok); }
-.sent b { display: block; font-size: 12.5px; }
-.sent span { color: var(--ui); }
-.moment.done .form { opacity: 1; transform: none; }
-.moment.done .sent div { opacity: 1; transform: none; }
-.moment.done .sent div:nth-child(1) { transition-delay: .6s; } .moment.done .sent div:nth-child(2) { transition-delay: .75s; } .moment.done .sent div:nth-child(3) { transition-delay: .9s; }
-
-/* m4: late-night questions get drafted replies */
-.list { list-style: none; margin: 0; padding: 4px 0; }
-.list li { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--ui-line); }
-.list .av { width: 40px; height: 40px; border-radius: 50%; font: 700 13px/40px var(--sans); text-align: center; }
-.list b { display: block; font-size: 14px; } .list span { color: var(--ui); font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.badge, .ready { grid-row: span 1; font: 700 11.5px/1 var(--sans); border-radius: 999px; transition: opacity .25s ease, transform .35s var(--ease); }
-.badge { min-width: 22px; padding: 5px 7px; background: #2B7D50; color: #fff; text-align: center; }
-.ready { padding: 6px 8px; background: #F6E6BF; color: #6A4A00; opacity: 0; transform: scale(.6); }
-.list li > .badge, .list li > .ready { grid-column: 3; grid-row: 1; justify-self: end; }
-.list li > div { min-width: 0; }
-.moment.done .badge { opacity: 0; transform: scale(.4); }
-.moment.done .ready { opacity: 1; transform: none; }
-.moment.done .list li:nth-child(2) .ready { transition-delay: .15s; } .moment.done .list li:nth-child(3) .ready { transition-delay: .3s; } .moment.done .list li:nth-child(4) .ready { transition-delay: .45s; }
-.sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 18px; border-radius: 22px 22px 0 0; background: var(--screen); box-shadow: 0 -14px 30px -18px rgba(0, 0, 0, .35); transform: translateY(105%); transition: transform .55s var(--ease) .7s; }
-.sheet b { font-size: 15px; } .sheet p { margin: 4px 0 12px; color: var(--ui); font-size: 13px; line-height: 1.4; }
-.sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sheet .two span { text-align: center; padding: 10px; border-radius: 12px; font-weight: 700; font-size: 13px; background: #F2F4F1; }
-.sheet .two span + span { background: var(--ink); color: var(--paper); }
-.sheet .away { margin-top: 10px; font: 400 11.5px/1.35 var(--sans); color: var(--ui); }
-.moment.done .sheet { transform: none; }
-
-/* Payoff */
-.payoff { padding: 64px 0 80px; border-top: 3px solid var(--ink); }
-.payoff-box { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.payoff h2 { margin: 0; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; }
-.payoff h2 em { font-style: normal; background: var(--gold); padding: 0 .1em; }
-.payoff .lead { margin: 16px 0 0; color: var(--muted); max-width: 44ch; }
-.payoff fieldset { border: 0; margin: 0; padding: 0; }
-.payoff legend { font-weight: 700; font-size: 20px; margin-bottom: 14px; }
-.choices { display: flex; flex-wrap: wrap; gap: 10px; }
-.choices label { position: relative; cursor: pointer; }
-.choices input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.choices span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 600; transition: background-color .2s ease, color .2s ease; }
-.choices input:checked + span { background: var(--ink); color: var(--paper); }
-.choices input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
-.picked { margin: 18px 0 0; min-height: 27px; color: var(--muted); }
-.payoff .act { margin-top: 22px; }
-
-/* Lower sections */
-.sec { padding: 72px 0; border-top: 1px solid var(--line); }
-.sec h2 { margin: 0 0 28px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -0.015em; font-weight: 800; }
-.prose { max-width: 62ch; }
-.prose p { margin: 0 0 18px; font-size: 20px; line-height: 1.55; }
-.prose p:last-child { margin-bottom: 0; }
-.person { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
-.person img { width: 220px; height: auto; display: block; -webkit-mask-image: linear-gradient(#000 82%, transparent), linear-gradient(to left, transparent, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 82%, transparent), linear-gradient(to left, transparent, #000 14%); mask-composite: intersect; }
-.bio p { margin: 0 0 14px; font-size: 20px; line-height: 1.55; max-width: 56ch; }
-.more { display: inline-block; padding: 6px 0; font-weight: 600; text-underline-offset: 3px; }
-.quote { margin: 36px 0 0; max-width: 60ch; padding-top: 28px; border-top: 1px solid var(--line); }
-.quote blockquote { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.55; }
-.quote blockquote p { margin: 0; } .quote blockquote p + p { margin-top: 14px; }
-.quote figcaption { margin-top: 16px; color: var(--muted); font-size: 16px; }
-.finale { padding: 80px 0 72px; border-top: 3px solid var(--ink); }
-.finale h2 { margin: 0; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.06; max-width: 16ch; letter-spacing: -0.02em; font-weight: 800; }
-.finale p { margin: 18px 0 0; color: var(--muted); max-width: 48ch; }
-.mail { display: inline-block; margin-top: 24px; font-size: clamp(24px, 3.4vw, 40px); font-weight: 700; text-underline-offset: 6px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
-.mail:hover { text-decoration-color: var(--gold); }
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 15px; color: var(--muted); }
-footer p { margin: 0 0 8px; }
-footer a { display: inline-block; padding: 6px 0; }
-.todo { background: var(--gold); color: var(--ink); padding: 0 4px; border-radius: 3px; }
-.legend { margin: 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes blink { 50% { opacity: 0; } }
-
-/* Tablet and phone */
-@media (max-width: 1080px) {
-    .moment.wide { grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "time copy" "time actions" ". device"; }
-    .moment.wide .device-wrap { margin-top: 24px; display: flex; flex-direction: column; align-items: center; }
-    .moment.wide .copy { padding-top: 0; }
-}
-@media (max-width: 860px) {
-    .wrap { width: calc(100% - 32px); }
-    .top { height: 68px; } .top img { height: 24px; }
-    .hero { grid-template-columns: 1fr; gap: 36px; padding: 18px 0 48px; }
-    .hero .act .btn { flex: 1 1 auto; }
-    .lock-wrap { display: flex; flex-direction: column; align-items: center; }
-    .lock { width: min(320px, 100%); height: 500px; }
-    .lock-time { font-size: 54px; }
-    .intro { padding: 44px 0 20px; }
-    .meter { position: fixed; top: auto; bottom: 0; left: 0; right: 0; border-bottom: 0; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); transform: translateY(110%); transition: transform .35s var(--ease); }
-    .meter.on { transform: none; }
-    .meter .wrap { height: 58px; gap: 12px; }
-    .meter .lg { display: none; } .meter .sm { display: inline; }
-    .moments { padding: 8px 0 30px; }
-    .moment, .moment.wide { padding: 40px 0 36px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "time" "copy" "actions" "device"; }
-    .moment.skipped { grid-template-areas: "time" "copy" "actions"; grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
-    .when { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-    .when b { font-size: 30px; }
-    .when span { margin-top: 0; }
-    .copy { padding-top: 0; }
-    .ask { font-size: 26px; }
-    .states { margin-top: 16px; }
-    .actions { margin-top: 20px; }
-    .actions .fix { flex: 1 1 auto; }
-    .device-wrap { margin-top: 22px; display: flex; flex-direction: column; align-items: center; }
-    .phone { width: min(310px, 100%); height: 520px; }
-    .laptop { width: 100%; }
-    .lid { padding: 8px 8px 10px; border-radius: 14px 14px 6px 6px; }
-    .desk { height: 420px; }
-    .win, .form { width: calc(100% - 28px); left: 14px; }
-    .w1 { top: 14px; } .w2 { top: 112px; left: 22px; } .w3 { top: 210px; left: 30px; }
-    .sent { left: 14px; right: 14px; top: auto; bottom: 14px; }
-    .moment.done .w1, .moment.done .w2, .moment.done .w3 { transform: translateY(-40px) scale(.9); }
-    .base { margin: 0 -8px; }
-    .payoff { padding: 20px 0 64px; }
-    .payoff-box { grid-template-columns: 1fr; gap: 28px; }
-    .sec { padding: 52px 0; }
-    .prose p, .bio p { font-size: 18px; }
-    .person { grid-template-columns: 1fr; gap: 22px; }
-    .person img { width: 140px; }
-    .finale { padding: 64px 0 72px; }
-    footer { padding-bottom: 90px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
-}
-
-/* Stageshow pass, scratch proof: plain CSS, rules from references/framing.md and craft.md */
-.sb { width: 66px; height: 13px; display: block; }
-.status { align-items: center; }
-.lock-sb { position: absolute; top: 18px; right: 22px; color: #F4F5F2; }
-.notes .av { display: grid; place-items: center; }
-.notes .av.who-av { border-radius: 50%; background: #CFE3D6; color: #1F5136; }
-.notes .av.ic svg { width: 16px; height: 16px; display: block; }
-
-/* Bugs: a broader rule was overriding these colours */
-.list li > .badge { color: #fff; }
-.list li > .ready { color: #6A4A00; }
-.order .chip { color: #1F6A41; font-size: 11.5px; }
-.order .chip.wait { color: var(--ui); }
-.moment.done .appbar .av { display: none; }
-
-/* The phone stands on the day's rule: only filler runs off the crop */
-.device-wrap { height: 470px; overflow: hidden; align-self: end; }
-.moment { padding-bottom: 0; }
-.actions { padding-bottom: 52px; }
-.moment.wide { padding-bottom: 52px; }
-.moment.wide .actions { padding-bottom: 0; }
-.moment.wide .device-wrap { height: auto; overflow: visible; align-self: center; }
-.moment.skipped { padding-bottom: 28px; }
-.moment.skipped .actions { padding-bottom: 0; }
-.composer { display: none; }
-.toast { bottom: 88px; }
-.reply { bottom: 92px; }
-.sheet { padding-bottom: 88px; }
-
-/* m1: the notification covers chrome, not the job's title */
-#m1 .appbar { padding-top: 106px; transition: opacity .25s ease; }
-#m1 .card { top: 120px; }
-#m1.done .appbar { opacity: 0; }
-
-/* m3: three windows, same details, read straight down the columns */
-.win { left: 14px; right: 14px; width: auto; box-shadow: 0 4px 10px -8px rgba(22, 32, 27, .4); }
-.w1 { left: 14px; top: 14px; } .w2 { left: 14px; top: 112px; } .w3 { left: 14px; top: 210px; }
-.win header { padding: 7px 10px; }
-.win dl { padding: 8px 10px 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; gap: 2px 10px; }
-.win dd:first-of-type { justify-self: start; padding: 0 3px; margin-left: -3px; border-radius: 3px; background: var(--warm); }
-.form { top: 48px; }
-.sent { top: 44px; }
-.moment.done .w1 { transform: scale(.94); opacity: 0; }
-.moment.done .w2 { transform: translateY(-98px) scale(.94); opacity: 0; }
-.moment.done .w3 { transform: translateY(-196px) scale(.94); opacity: 0; }
-
-/* m4: the question stays whole; the chip takes the badge's place */
-.list li { position: relative; padding: 7px 16px; }
-.list li > .ready { position: absolute; right: 16px; top: 50%; transform: translateY(-50%) scale(.6); width: auto; }
-.moment.done .list li > .ready { transform: translateY(-50%); }
-.moment.done .list li > div { padding-right: 76px; }
-.list li.filler .av { background: #EEF0ED; }
-.list i.b { display: block; height: 7px; border-radius: 4px; background: #E7E9E6; }
-.list i.b + i.b { margin-top: 8px; }
-
-@media (min-width: 861px) { .device-wrap .phone, .device-wrap .laptop { zoom: 1; } }
-@media (max-width: 860px) {
-    .moment, .moment.skipped { padding-bottom: 0; }
-    .moment.wide { padding-bottom: 36px; }
-    .moment.skipped { padding-bottom: 24px; }
-    .actions { padding-bottom: 0; }
-    .phone { height: 560px; flex: none; }
-    .device-wrap { height: 500px; }
-    .bar { display: none; }
-    #m1 .appbar { padding-top: 100px; }
-    .file { padding: 9px 8px; }
-    .moment.wide .device-wrap { height: auto; }
-    .desk { height: 384px; }
-    .form { top: 14px; }
-    .sent { top: auto; gap: 6px; }
-    .sent div { padding: 7px 10px; }
-    .reply { bottom: 100px; }
-    .toast { bottom: 96px; }
-    .sheet { padding-bottom: 74px; }
-    .win { left: 12px; right: 12px; height: 104px; }
-    .w1 { left: 12px; top: 14px; } .w2 { left: 12px; top: 130px; } .w3 { left: 12px; top: 246px; }
-    .win dl { gap: 2px 8px; }
-    .win dd { line-height: 1.2; }
-    .moment.done .w1 { transform: scale(.94); }
-    .moment.done .w2 { transform: translateY(-116px) scale(.94); }
-    .moment.done .w3 { transform: translateY(-232px) scale(.94); }
-}
-</style>
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Halfspaces | Practical automation for Singapore businesses</title>
+<meta name="description" content="Nigel Lin sets up simpler ways to handle quotes, bookings and reports for Singapore businesses. Try a free template or ask about a fixed-fee setup.">
+<link rel="icon" href="/assets/favicon-company.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://halfspaces.co/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Halfspaces">
+<meta property="og:title" content="Halfspaces | What keeps you at work late?">
+<meta property="og:description" content="Halfspaces helps Singapore teams get time back from repetitive admin. Choose a task and try a working example.">
+<meta property="og:url" content="https://halfspaces.co/">
+<meta property="og:image" content="https://halfspaces.co/assets/og-other-half.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A miniature office beside a family at dinner. What keeps you at work late?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://halfspaces.co/assets/og-other-half.jpg">
+<link rel="stylesheet" href="other-half.css">
+<script defer src="other-half.js"></script>
 </head>
 <body>
-<script>document.documentElement.classList.add('js');</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-status" viewBox="0 0 79 15"><g fill="currentColor"><rect x="0.000" y="7.34" width="3.333" height="6.33" rx="1.667"/><rect x="5.667" y="5.00" width="3.333" height="8.67" rx="1.667"/><rect x="11.334" y="2.67" width="3.333" height="11" rx="1.667"/><rect x="17.001" y="0.00" width="3.333" height="13.67" rx="1.667"/><path transform="translate(25 0)" fill-rule="evenodd" d="M0.415933 5.54283C0.902185 6.04412 1.66017 5.95818 2.27513 5.41393C4.30595 3.58064 6.83731 2.63535 9.66901 2.63535C12.5007 2.63535 15.0464 3.60928 17.0629 5.41393C17.6636 5.97251 18.4215 6.0298 18.9221 5.54283C19.4226 5.02722 19.4942 4.2538 18.9793 3.70954C16.8341 1.51819 13.3302 0 9.66901 0C6.00783 0 2.48965 1.53251 0.358727 3.72387C-0.156127 4.2538 -0.0989213 5.02722 0.415933 5.55715L0.415933 5.54283ZM3.94841 9.13779C4.50617 9.68205 5.22124 9.62476 5.85051 9.10915C6.88022 8.29276 8.25316 7.73418 9.66901 7.7485C11.0706 7.7485 12.4435 8.29276 13.4875 9.12347C14.1168 9.63908 14.8605 9.66773 15.4039 9.12347C15.9331 8.57921 16.0189 7.7485 15.4611 7.23289C14.0739 5.98683 11.9859 5.11315 9.68332 5.11315C7.38077 5.11315 5.27845 5.98683 3.9055 7.23289C3.41925 7.69121 3.31914 8.47896 3.96271 9.13779L3.94841 9.13779ZM8.72511 13.8929C9.34008 14.4801 9.98365 14.4801 10.5986 13.8929L11.757 12.7757C12.372 12.1742 12.5007 11.4151 11.7999 10.8995C11.2136 10.4841 10.4699 10.212 9.66901 10.212C8.86813 10.212 8.11015 10.4841 7.53809 10.9138C6.83731 11.4151 6.98033 12.1885 7.59529 12.7757L8.73942 13.8929L8.72511 13.8929Z"/><path transform="translate(49.6 0.3)" d="M0 6.4C0 4.15979 0 3.03969 0.435974 2.18404C0.819467 1.43139 1.43139 0.819467 2.18404 0.435974C3.03969 0 4.15979 0 6.4 0L19.933 0C22.1732 0 23.2933 0 24.149 0.435974C24.9016 0.819467 25.5135 1.43139 25.897 2.18404C26.333 3.03969 26.333 4.15979 26.333 6.4L26.333 7.26666C26.333 9.50687 26.333 10.627 25.897 11.4826C25.5135 12.2353 24.9016 12.8472 24.149 13.2307C23.2933 13.6667 22.1732 13.6667 19.933 13.6667L6.4 13.6667C4.15979 13.6667 3.03969 13.6667 2.18404 13.2307C1.43139 12.8472 0.819467 12.2353 0.435974 11.4826C0 10.627 0 9.50687 0 7.26666L0 6.4Z"/><path transform="translate(76.9 4.6)" d="M0 0L0 5C0.601505 4.8625 2 3.75 2 2.5C2 1.25 0.601505 0.1375 0 0Z"/></g></symbol><symbol id="i-bell" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a4.25 4.25 0 0 0-4.25 4.25v3.1l-1.3 2.1a.6.6 0 0 0 .5.9h10.1a.6.6 0 0 0 .5-.9l-1.3-2.1V5.5A4.25 4.25 0 0 0 8 1.25ZM6.2 13.1a1.9 1.9 0 0 0 3.6 0Z"/></symbol><symbol id="i-cal" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M3.5 2h9A2 2 0 0 1 14.5 4v8.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-.5 4.5v6a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-6ZM4.2 7.6h1.6v1.6h-1.6ZM7.2 7.6h1.6v1.6h-1.6ZM10.2 7.6h1.6v1.6h-1.6ZM4.2 10.2h1.6v1.6h-1.6ZM7.2 10.2h1.6v1.6h-1.6ZM10.2 10.2h1.6v1.6h-1.6Z"/></symbol><symbol id="i-chat" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2c3.6 0 6.5 2.4 6.5 5.4S11.6 12.8 8 12.8c-.8 0-1.6-.1-2.3-.3L2.6 14l.8-2.8C2.2 10.2 1.5 8.9 1.5 7.4 1.5 4.4 4.4 2 8 2Z"/></symbol></svg>
-<header class="wrap top">
-    <a href="/" aria-label="Halfspaces home"><img src="/assets/lockup.svg" alt="Halfspaces" width="131" height="30"></a>
-    <nav class="links" aria-label="Site"><a class="contact" href="/nigel/">Work</a><a class="contact" href="/about/">About</a><a class="contact" href="#contact">Contact</a></nav>
+<a class="skip" href="#start">Skip to content</a>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-18-1v11h6v-7h4v7h6V10"/></symbol>
+  <symbol id="job" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 12q10 4 20 0M12 13v3"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 6 6L21 6"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+</svg>
+<header class="sky">
+  <div class="wrap bar">
+    <a href="/" aria-label="Halfspaces home"><img class="logo" src="assets/lockup.svg" width="159" height="36" alt="Halfspaces"></a>
+    <nav id="links" aria-label="Main">
+      <a href="#pick" class="js">Try a task</a><a href="#who">Meet Nigel</a><a href="#how">How it works</a><a href="/about/">Why Halfspaces</a>
+    </nav>
+    <div class="tools">
+      <a href="#contact" class="btn small">Talk to Nigel <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" class="icon js" aria-controls="links" id="toggle" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </div>
 </header>
-
-<main>
-    <section class="wrap hero">
-        <div>
-            <h1>We help businesses run smoother.</h1>
-            <p class="sub">So they get their time back and can do more.</p>
-            <p class="how"><strong>Common sense, vigorously applied.</strong> We work alongside you to find what slows the business down, then set up the simplest fix that actually gets used: a better process, a simple tool, sometimes AI.</p>
-            <div class="act">
-                <a class="btn" href="mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co">Email us</a>
-                <span class="contact-address">nigel@halfspaces.co</span>
-                <span class="note">Based in Singapore; the first conversation is free.</span>
-            </div>
-        </div>
-        <div class="lock-wrap">
-            <div class="lock" role="group" aria-label="An example working day: four moments, each linked below">
-                <div class="lock-screen">
-                    <div class="lock-sb"><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div>
-                    <div class="lock-time" id="clock" aria-hidden="true">22:40</div>
-                    <div class="lock-date" aria-hidden="true">Thursday</div>
-                    <ul class="notes">
-                        <li data-t="09:10"><a href="#m1"><span class="av who-av" aria-hidden="true">MT</span><div><b>Mrs Tan <small>09:10</small></b><p>Is this the latest quote? The price is different from last week.</p></div></a></li>
-                        <li data-t="13:45"><a href="#m2"><span class="av ic" aria-hidden="true"><svg><use href="#i-bell"/></svg></span><div><b>Reminder <small>13:45</small></b><p>Chase the supplier about Thursday. Again.</p></div></a></li>
-                        <li data-t="17:30"><a href="#m3"><span class="av ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span><div><b>New booking <small>17:30</small></b><p>14 Nov, 80 guests. Add to invoice, calendar and job sheet.</p></div></a></li>
-                        <li data-t="22:40"><a href="#m4"><span class="av ic" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><div><b>7 new messages <small>22:40</small></b><p>Do you deliver to Punggol?</p></div></a></li>
-                    </ul>
-                </div>
-            </div>
-            <p class="lock-cap">One example day; tap a moment to fix it.</p>
-        </div>
-    </section>
-
-    <section class="wrap intro" id="moments-intro">
-        <h2>Tap the moments that sound like your day.</h2>
-        <p>Each fix is something we&rsquo;d set up with you. Skip any that aren&rsquo;t yours; the meter only counts what you fix.</p>
-    </section>
-
-    <div class="time-zone">
-    <div class="meter">
-        <div class="wrap">
-            <span class="label">Time back<span class="lg"> in this day</span>: <output id="total" aria-live="polite">0 min</output></span>
-            <div class="track" aria-hidden="true"><i id="fill"></i></div>
-            <span class="note">Example day</span>
-        </div>
+<main id="start">
+  <section class="wrap evening" aria-labelledby="promise">
+    <div class="intro">
+      <h1 id="promise">What keeps you<br>at work <span class="marked">late?<svg viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 18Q136 -5 301 5L338 10Q324 13 307 12Q158 8 7 24L13 21L0 22Z"/></svg></span></h1>
+      <p class="pitch">I’m Nigel Lin. I help small businesses in Singapore spend less time on admin, from a simpler booking list to automated reports.</p>
     </div>
-
-    <section class="wrap moments" aria-label="Moments from an example working day">
-
-        <!-- 09:10 -->
-        <article class="moment" id="m1" data-min="10">
-            <div class="when"><b>09:10</b><span>A renovation contractor</span></div>
-            <div class="copy">
-                <p class="ask">&ldquo;Is this the latest quote? The price is different from last week.&rdquo;</p>
-                <p class="who">Mrs Tan, a client, on WhatsApp</p>
-                <div class="states">
-                    <div class="state-before"><p>Four files called &ldquo;final&rdquo;, and ten minutes later he&rsquo;s still not sure which one she saw; each time the quote changed he saved another copy, and every copy got called final.</p></div>
-                    <div class="state-after"><p><span class="gain">+10 minutes.</span> Each quote is now one link that&rsquo;s always the latest, with old versions kept in its history, and changes he describes in a voice note are drafted in for him to approve.</p></div>
-                </div>
-            </div>
-            <div class="device-wrap" aria-hidden="true">
-                <div class="phone"><div class="screen">
-                    <div class="status"><span>9:10</span><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div>
-                    <div class="banner" data-ask="Is this the latest quote? The price is different from last week." data-reply="Here&rsquo;s the link. Always the latest.">
-                        <span class="av">MT</span>
-                        <div><b>Mrs Tan <small>now</small></b><p>Is this the latest quote? The price is different from last week.</p></div>
-                    </div>
-                    <div class="appbar"><div><small>Files &rsaquo; Jobs</small><h3>Tan kitchen</h3></div></div>
-                    <ul class="files">
-                        <li class="file"><span class="ico">PDF</span><div><b>Tan_kitchen_quote_final.pdf</b><span>12 Oct</span></div></li>
-                        <li class="file"><span class="ico">PDF</span><div><b>Tan_kitchen_quote_final2.pdf</b><span>19 Oct</span></div></li>
-                        <li class="file"><span class="ico">PDF</span><div><b>Tan_kitchen_quote_FINAL_use this.pdf</b><span>21 Oct</span></div></li>
-                        <li class="file"><span class="ico">PDF</span><div><b>Tan_kitchen_quote_final2 (1).pdf</b><span>21 Oct</span></div></li>
-                    </ul>
-                    <div class="bar" aria-hidden="true"><span class="on">Recents</span><span>Shared</span><span>Browse</span></div>
-                    <div class="card">
-                        <div class="row"><h4>Tan kitchen quote</h4><span class="v">v3</span></div>
-                        <ul class="dots"><li>v3 drafted from his voice note</li><li>Approved and shared, 21 Oct</li></ul>
-                        <div class="hist">
-                            <span class="h">History</span>
-                            <div><b>v3</b><span>Revised cabinets, $18,400</span><em>Current</em></div>
-                            <div class="old"><b>v2</b><span>Quartz top added, $19,150</span></div>
-                            <div class="old"><b>v1</b><span>First quote, $17,900</span></div>
-                        </div>
-                                            </div>
-                    <div class="reply"><span class="av">MT</span><p>Ok, got it. Thank you!</p></div>
-                </div></div>
-            </div>
-            <div class="actions">
-                <button class="btn fix" type="button">Fix it</button>
-                <button class="skip" type="button">Not my day</button>
-                <button class="again" type="button">Show the before</button>
-                <span class="skipped-note">Skipped. <button class="undo" type="button">Undo</button></span>
-            </div>
-        </article>
-
-        <!-- 13:45 -->
-        <article class="moment" id="m2" data-min="15">
-            <div class="when"><b>13:45</b><span>A dental clinic</span></div>
-            <div class="copy">
-                <p class="ask">&ldquo;Did the supplier confirm Thursday?&rdquo;</p>
-                <p class="who">The clinic manager, asking for the third time</p>
-                <div class="states">
-                    <div class="state-before"><p>Three messages since Monday and still no reply, and the gloves run out on Friday; nobody can make the supplier quicker, which leaves the clinic manager chasing by hand.</p></div>
-                    <div class="state-after"><p><span class="gain">+15 minutes.</span> Each order goes out with a one-tap confirm link, confirmations land in one sheet, and if nobody replies, a reminder goes out on its own.</p></div>
-                </div>
-            </div>
-            <div class="device-wrap" aria-hidden="true">
-                <div class="phone"><div class="screen">
-                    <div class="status"><span>13:45</span><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div>
-                    <div class="appbar"><span class="av">SP</span><div><small><span class="t1">Chat</span><span class="t2">Shared sheet</span></small><h3><span class="t1">Supplier (gloves, masks)</span><span class="t2">Clinic orders</span></h3></div></div>
-                    <div class="chat">
-                        <span class="day">Monday</span>
-                        <div class="out">Hi, can you confirm delivery on Thursday?<small>10:02 &check;&check;</small></div>
-                        <span class="day">Tuesday</span>
-                        <div class="out">Hello, any update for Thursday?<small>16:40 &check;&check;</small></div>
-                        <span class="day">Today</span>
-                        <div class="out">Sorry to chase again. Is Thursday still ok? We&rsquo;re down to 2 boxes.<small>13:45 &check;</small></div>
-                    </div>
-                    <div class="composer">Message</div>
-                    <div class="orders">
-                        <div class="oh"><span>Orders</span><span>Delivery</span></div>
-                        <div class="order"><b>Gloves (M), 20 boxes</b><span class="chip">Confirmed</span><span>Thu &middot; confirmed Tue 09:14</span></div>
-                        <div class="order"><b>Masks, 10 boxes</b><span class="chip">Confirmed</span><span>Thu &middot; confirmed Tue 09:14</span></div>
-                        <div class="order"><b>Patient bibs, 5 packs</b><span class="chip wait">Reminder Fri</span><span>Next Mon &middot; waiting</span></div>
-                    </div>
-                    <div class="toast"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed through the link.</div>
-                </div></div>
-            </div>
-            <div class="actions">
-                <button class="btn fix" type="button">Fix it</button>
-                <button class="skip" type="button">Not my day</button>
-                <button class="again" type="button">Show the before</button>
-                <span class="skipped-note">Skipped. <button class="undo" type="button">Undo</button></span>
-            </div>
-        </article>
-
-        <!-- 17:30 -->
-        <article class="moment wide" id="m3" data-min="20">
-            <div class="when"><b>17:30</b><span>An events caterer</span></div>
-            <div class="copy">
-                <p class="ask">&ldquo;Has the 14 Nov booking gone into the calendar yet?&rdquo;</p>
-                <p class="who">A colleague, just before everyone heads home</p>
-                <div class="states">
-                    <div class="state-before"><p>Every new booking gets typed into the invoice, the calendar and the job sheet: twenty minutes each time, and three chances to get the headcount wrong.</p></div>
-                    <div class="state-after"><p><span class="gain">+20 minutes.</span> The client&rsquo;s WhatsApp message becomes one booking form for a colleague to check, and the calendar, job sheet and draft invoice fill themselves from it.</p></div>
-                </div>
-            </div>
-            <div class="device-wrap" aria-hidden="true">
-                <div class="laptop">
-                    <div class="lid"><div class="desk">
-                        <div class="win w1"><header><i></i><i></i><i></i>Invoice #1042</header><dl><dt>Client</dt><dd>Mei Ling Tan</dd><dt>Event</dt><dd>14 Nov, 6pm</dd><dt>Guests</dt><dd>80</dd></dl></div>
-                        <div class="win w2"><header><i></i><i></i><i></i>Calendar</header><dl><dt>Title</dt><dd>Mei Ling Tan, 80 pax</dd><dt>When</dt><dd>14 Nov, 6pm</dd><dt>Where</dt><dd>Robertson Quay</dd></dl></div>
-                        <div class="win w3"><header><i></i><i></i><i></i>Job sheet</header><dl><dt>Client</dt><dd>Mei Ling Tan</dd><dt>Date</dt><dd>14 Nov</dd><dt>Guests</dt><dd class="caret">8</dd></dl></div>
-                        <div class="form"><header>New booking <small>From her WhatsApp message. Check, then save.</small></header><dl><dt>Client</dt><dd>Mei Ling Tan</dd><dt>When</dt><dd>14 Nov, 6pm</dd><dt>Where</dt><dd>Robertson Quay</dd><dt>Guests</dt><dd>80</dd></dl></div>
-                        <div class="sent">
-                            <div><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:0"><b>Invoice #1042</b><span>Draft ready to check</span></p></div>
-                            <div><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:0"><b>Calendar</b><span>14 Nov, 6pm, Robertson Quay</span></p></div>
-                            <div><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:0"><b>Job sheet</b><span>New row, 80 guests</span></p></div>
-                        </div>
-                    </div></div>
-                    <div class="base"></div>
-                </div>
-            </div>
-            <div class="actions">
-                <button class="btn fix" type="button">Fix it</button>
-                <button class="skip" type="button">Not my day</button>
-                <button class="again" type="button">Show the before</button>
-                <span class="skipped-note">Skipped. <button class="undo" type="button">Undo</button></span>
-            </div>
-        </article>
-
-        <!-- 22:40 -->
-        <article class="moment" id="m4" data-min="15">
-            <div class="when"><b>22:40</b><span>A neighbourhood bakery</span></div>
-            <div class="copy">
-                <p class="ask">&ldquo;Do you deliver to Punggol?&rdquo;</p>
-                <p class="who">One of seven unread messages, long after closing</p>
-                <div class="states">
-                    <div class="state-before"><p>The same few questions arrive every night (delivery areas, opening hours, cake orders, prices) and the owner answers each one by hand, usually from bed.</p></div>
-                    <div class="state-after"><p><span class="gain">+15 minutes.</span> Replies to the usual questions are drafted from the bakery&rsquo;s own price list and hours for the owner to check and send, and after 9pm an away message tells people when they&rsquo;ll hear back.</p></div>
-                </div>
-            </div>
-            <div class="device-wrap" aria-hidden="true">
-                <div class="phone"><div class="screen">
-                    <div class="status"><span>22:40</span><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div>
-                    <div class="appbar"><div><small>Chats</small><h3>Unread</h3></div></div>
-                    <ul class="list">
-                        <li><span class="av" style="background:#E6DDF2;color:#4B3770">RK</span><div><b>Rachel K.</b><span>Do you deliver to Punggol?</span></div><span class="badge">2</span><span class="ready">Reply ready</span></li>
-                        <li><span class="av" style="background:#DCE6F0;color:#24476B">AH</span><div><b>Ahmad</b><span>What time do you open tomorrow?</span></div><span class="badge">1</span><span class="ready">Reply ready</span></li>
-                        <li><span class="av" style="background:#F2E0D8;color:#7A3B22">JL</span><div><b>Jia Ling</b><span>Can I order a cake for Saturday?</span></div><span class="badge">3</span><span class="ready">Reply ready</span></li>
-                        <li><span class="av" style="background:#DDEEDD;color:#2C5A2C">SV</span><div><b>Suresh V.</b><span>Price for the 8-inch?</span></div><span class="badge">1</span><span class="ready">Reply ready</span></li>
-                        <li class="filler"><span class="av"></span><div><i class="b" style="width:38%"></i><i class="b" style="width:66%"></i></div></li>
-                        <li class="filler"><span class="av"></span><div><i class="b" style="width:44%"></i><i class="b" style="width:58%"></i></div></li>
-                        <li class="filler"><span class="av"></span><div><i class="b" style="width:34%"></i><i class="b" style="width:72%"></i></div></li>
-                        </ul>
-                    <div class="bar"><span class="on">Chats</span><span>Updates</span><span>Calls</span></div>
-                    <div class="sheet">
-                        <b>4 replies drafted</b>
-                        <p>Nothing sends until you say so.</p>
-                        <div class="two"><span>Review</span><span>Send all</span></div>
-                                            </div>
-                </div></div>
-            </div>
-            <div class="actions">
-                <button class="btn fix" type="button">Fix it</button>
-                <button class="skip" type="button">Not my day</button>
-                <button class="again" type="button">Show the before</button>
-                <span class="skipped-note">Skipped. <button class="undo" type="button">Undo</button></span>
-            </div>
-        </article>
-
-        <p class="legend">The businesses and the minutes here are made up, pieced together from ordinary working days.</p>
-    </section>
-
-    <section class="wrap payoff" id="payoff">
-        <div class="payoff-box">
-            <div>
-                <h2 id="payoff-h">An hour a day is about six working weeks a year.</h2>
-                <p class="lead" id="payoff-p">Four examples from an ordinary day; yours will look different, which is why we start with questions.</p>
-            </div>
-            <div>
-                <fieldset>
-                    <legend>What could that time make room for?</legend>
-                    <div class="choices">
-                        <label><input type="radio" name="room" value="quoting two more jobs"><span>Quoting two more jobs</span></label>
-                        <label><input type="radio" name="room" value="training the new hire"><span>Training the new hire</span></label>
-                        <label><input type="radio" name="room" value="leaving by six"><span>Leaving by six</span></label>
-                        <label><input type="radio" name="room" value="making it to bedtime"><span>Making it to bedtime</span></label>
-                    </div>
-                </fieldset>
-                <p class="picked" id="picked" aria-live="polite"></p>
-                <div class="act">
-                    <a class="btn" id="payoff-mail" href="mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co">Email us about yours</a>
-                    <span class="contact-address">nigel@halfspaces.co</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <div id="pick" class="js" role="group" aria-labelledby="instruction">
+      <p id="instruction" tabindex="-1">Pick a task to try a working example.</p>
+      <a href="#example" data-route="bookings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h6"/></svg>Confirming bookings<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#example" data-route="quotes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5z M14 2v5h5M9 11h6M9 15h4"/></svg>Preparing quotes<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#example" data-route="reports"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 17V9h3v8z M11 17V3h3v14z M17 17v-6h3v6z"/></svg>Putting reports together<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#example" data-route="team"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h16l-4-4m4 4-4 4M21 18H5l4-4m-4 4 4 4"/></svg>Coordinating my team<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#example" data-route="other"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h1m7 0h1m7 0h1"/></svg>Something else<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="terms">Free 45-minute call. A fixed fee if you go ahead.</p>
     </div>
-
-    <section class="wrap sec" id="who">
-        <div class="person">
-            <img src="/assets/nigel-cutout.png" alt="Portrait of Nigel Lin" width="430" height="520" loading="lazy" decoding="async">
-            <div>
-                <h2>Nigel Lin</h2>
-                <div class="bio">
-                    <p>Halfspaces is run by Nigel Lin. He spent fourteen years in consumer research, most recently five years at Milieu Insight in Singapore, writing the kind of questions people answer honestly; these days he asks them inside businesses, then fixes what slows the work down.</p>
-                    <p>Outside client work, he builds and uses his own tools: an iPhone app on the App Store (Bitpybit), a checker for finished report decks (Layer), and a Slack assistant he uses daily (Mr. B).</p>
-                    <a class="more" href="/about/">Why Nigel started Halfspaces</a><br>
-                    <a class="more" href="/nigel/">More about Nigel, and things he has built</a>
-                </div>
-                <figure class="quote">
-                    <blockquote>
-                        <p>&ldquo;We had a view of what parents wanted from tuition centres, but we didn&rsquo;t know how to validate it. We decided to get Nigel&rsquo;s help and we appreciated his guidance; it was our first time running any form of market research. He came back with a positioning line we could put on our materials, plus who to prioritise, what to stop saying, and the risks to watch.</p>
-                        <p>What stood out for us during the whole process was how invested he was in making sure we got something out of it.&rdquo;</p>
-                    </blockquote>
-                    <figcaption>Justin, Keynote Learning, on a positioning project</figcaption>
-                </figure>
+    <figure class="evening-art">
+      <div class="rooms">
+        <img src="assets/evening-office.jpg" width="1402" height="1122" alt="A miniature office with someone still at work. Next door, an empty chair at dinner." fetchpriority="high">
+        <img src="assets/evening-home.jpg" width="1402" height="1122" alt="The desk is empty. He’s joined his family at the table." fetchpriority="low" aria-hidden="true">
+      </div>
+      <figcaption class="js"><button id="clock" type="button" role="switch" aria-label="Home for dinner" aria-checked="false"><span>Still at work</span><i aria-hidden="true"></i><span>Home for dinner</span></button></figcaption>
+    </figure>
+    <noscript>Show me one task on a free 45-minute call. <a href="#contact">Get in touch</a>.</noscript>
+  </section>
+  <section id="example" class="trial" hidden aria-labelledby="request">
+    <div class="wrap pair">
+      <div class="story">
+        <a class="plain return" href="#pick"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg> Change task</a>
+        <p id="context" class="marker"></p>
+        <h2 id="request" tabindex="-1"></h2>
+        <p id="insight"></p>
+        <p id="try-it"></p>
+      </div>
+      <div class="bench">
+        <p class="example-note">Fictional example. No messages or updates go out.</p>
+        <div id="quotes" hidden>
+          <div class="ticket">
+          <div class="tabs js" role="group" aria-label="View the quote as">
+            <button type="button" id="desk" aria-pressed="true">Your desk</button>
+            <button type="button" id="customer" aria-pressed="false">Customer’s link</button>
+          </div>
+          <div class="document">
+            <div class="doc-head"><h3>Bathroom works</h3><span id="version">Quote 01</span></div>
+            <div class="line"><span>Original quote</span><b>S$4,800</b></div>
+            <div id="controls" class="js">
+              <label class="line"><input type="checkbox" id="vanity"><span>Remove vanity</span><b>−S$650</b></label>
+              <label class="line"><input type="checkbox" id="sockets"><span>Add two sockets</span><b>+S$180</b></label>
             </div>
+            <div id="shared" hidden></div>
+            <div class="total line"><span id="amount-label">Total</span><strong id="amount" aria-live="polite">S$4,800</strong></div>
+            <p id="status" role="status">With both changes, the revised price would be S$4,330.</p>
+            <div class="control-bar js">
+              <button type="button" class="btn" id="approve" disabled>Approve update <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button type="button" class="plain" id="reset"><svg aria-hidden="true"><use href="#reset-icon"/></svg>Reset</button>
+            </div>
+          </div>
         </div>
-    </section>
+        <details class="take js">
+          <summary>Try it with your own figures</summary>
+          <p>Enter amounts only. You can copy the summary. Your figures stay out of the enquiry.</p>
+          <div class="money">
+            <label>Original S$<input id="original" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label>
+            <label>Remove S$<input id="remove" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label>
+            <label>Add S$<input id="add" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label>
+          </div>
+          <output for="original remove add" id="summary">Enter the original price and a change.</output>
+          <button type="button" class="plain" id="copy-summary" disabled>Copy summary</button><span id="copied" role="status"></span>
+        </details>
+        </div>
+        <div id="bookings" class="ticket document" hidden>
+          <h3>Tomorrow’s bookings</h3>
+          <p class="sub">Tick a name when they confirm.</p>
+          <label class="line"><input type="checkbox" checked data-person="Mei"><span>Mei</span><b>9.00 am</b></label>
+          <label class="line"><input type="checkbox" data-person="Sam"><span>Sam</span><b>11.00 am</b></label>
+          <label class="line"><input type="checkbox" data-person="Jo"><span>Jo</span><b>2.30 pm</b></label>
+          <div class="result" role="status"><strong id="waiting"></strong><p id="reminder"></p></div>
+        </div>
+        <div id="reports" class="ticket document" hidden>
+          <h3>Friday’s sales report</h3>
+          <div class="line"><span>Online orders</span><b>S$1,480</b></div>
+          <div class="line"><span>Counter sales</span><b>S$920</b></div>
+          <div class="line"><span>Refunds</span><b id="deduct">Missing</b></div>
+          <div class="result" role="status"><strong id="net">S$2,400 before refunds</strong><p id="report-note">On hold. The refunds file hasn’t arrived.</p></div>
+          <div class="row-actions"><button type="button" class="btn" id="import">Add refunds file</button><button type="button" class="plain" id="clear-report">Reset</button></div>
+        </div>
+        <div id="team" class="ticket document" hidden>
+          <h3>Delivery 047</h3>
+          <p class="sub">The customer needs a later slot.</p>
+          <label for="slot">New delivery time</label>
+          <select id="slot"><option>10.00 am</option><option>2.00 pm</option><option>4.30 pm</option></select>
+          <div class="result" role="status"><strong id="dispatch"></strong><p id="route"></p></div>
+          <button class="btn" type="button" id="accept">Confirm as driver</button>
+        </div>
+        <div id="other" class="ticket document" hidden>
+          <h3>Think of the last time.</h3>
+          <p class="sub">Where did the job get stuck?</p>
+          <div id="blockers">
+            <button type="button" class="line" data-block="orders" aria-pressed="false">I had to copy the details again.<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="line" data-block="replies" aria-pressed="false">I’d answered this before.<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="line" data-block="other" aria-pressed="false">I’m still figuring that out.<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="result" id="recommend" role="status">Choose the closest match for a starting point.</div>
+        </div>
+        <div class="row-actions">
+          <a class="btn light" href="#first" id="takeaway">Get the free template</a>
+          <a class="plain" href="#contact" id="ask-task">Talk to Nigel <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="wrap sec" id="how">
-        <h2>What happens after you email</h2>
-        <div class="prose">
-            <p>The first conversation is free and takes about 45 minutes, in person or on a call. We&rsquo;ll ask what&rsquo;s eating your week and go through your last job with you, from the first message to the final payment, on your own phone and files. If there&rsquo;s something worth fixing, we&rsquo;ll tell you what we&rsquo;d try first, how long it would take and what it would cost you to set up and to keep running; if there isn&rsquo;t, we&rsquo;ll say that too.</p>
-            <p>If you go ahead, we fix one thing at a time, each for a fixed fee agreed up front, with no retainer; we time the task before and after, and hand it over written down so it runs without us. You decide what runs on its own, like a reminder or an away message; quotes and payments never go out without your say-so. And we won&rsquo;t add AI for the sake of saying we did.</p>
+  <section id="first" class="estimate js" hidden aria-labelledby="first-heading">
+    <div class="wrap pair">
+      <div class="inputs">
+        <p class="marker">Free templates · No sign-up</p>
+        <h2 id="first-heading" tabindex="-1">Try it on your next job.</h2>
+        <p>How much time does it take now? Add your timings, then compare them after you try the template.</p>
+        <a class="plain return" href="#pick">Change task ↑</a>
+        <div class="fields">
+          <label>Minutes each time<input id="mins" type="number" inputmode="numeric" min="1" max="10080" placeholder="e.g. 10"></label>
+          <label>Times a week<input id="times" type="number" inputmode="numeric" min="1" max="10080" placeholder="e.g. 12"></label>
         </div>
-    </section>
+        <div id="estimate-result">
+          <p class="number" id="cost"></p>
+          <p id="message"></p>
+          <details id="compare" hidden>
+            <summary>Compare with a second timing</summary>
+            <label>Minutes per job after the change, including checks<input id="after" type="number" min="0" max="10080" inputmode="numeric" placeholder="Time a similar job"></label>
+            <p id="difference"></p>
+          </details>
+        </div>
+        <span class="sr-only" id="spoken" role="status"></span>
+      </div>
+      <div class="idea">
+        <div class="sheet">
+          <div class="sheet-head"><span>Halfspaces</span><span id="kind"></span></div>
+          <div aria-live="polite"><h3 id="tip"></h3><p id="explain"></p></div>
+          <div class="sample" id="sample"></div>
+          <textarea id="manual-copy" aria-label="Template ready to copy" rows="3" readonly hidden></textarea>
+          <p class="test"><strong>Check on the next job</strong> <span id="check"></span></p>
+          <div class="actions">
+            <button type="button" class="plain" id="copy-template">Copy template</button>
+            <a id="save-plan" class="plain" download="Halfspaces-plan.txt">Save plan (.txt) <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <span id="template-status" role="status"></span>
+        </div>
+        <a class="btn" id="discuss" href="#contact">Ask me about this task <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="hint">Preview an email with the task and any weekly time you entered.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="finale" id="contact">
-        <div class="wrap">
-            <h2>Tell us what eats your week.</h2>
-            <p>One email is enough to start, and there&rsquo;s nothing to prepare.</p>
-            <a class="mail" href="mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co">nigel@halfspaces.co</a>
-        </div>
-    </section>
+  <section id="who" aria-labelledby="founder-title" class="wrap founder">
+    <div class="portrait">
+      <img src="assets/nigel-cream.jpg" width="1122" height="1402" alt="Nigel Lin" loading="lazy">
+    </div>
+    <div>
+      <p class="marker">Founder of Halfspaces</p>
+      <h2 id="founder-title">I’m Nigel Lin.</h2>
+      <p>I spent 14 years in consumer research, most recently leading research across Asia Pacific at Milieu Insight.</p>
+      <p>If there’s one thing I learnt in those 14 years, it’s how to ask the right question.</p>
+      <p>Say your deliveries keep running late. My first question might be, “How long was the order ready before the driver knew about it?”</p>
+      <h3 class="why">Why Halfspaces?</h3>
+      <p>In football, the half-space is where you can turn possession into a clear chance to score.</p>
+      <p>I’d like to do the same for your business.</p>
+      <a class="plain" href="/about/">Why I started Halfspaces <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="proof">
+      <article>
+        <p class="marker">Automation I use myself</p>
+        <h3>The refunds my report missed</h3>
+        <p>I wanted to stop updating my personal budget by hand. Now I download the files and a tool I built with AI turns nine sources into one spending report.</p>
+        <p>When I checked the maths a second way, I found five months of overstated spending. The tool had missed refunds. Now it holds the report back if the totals disagree.</p>
+        <a class="plain" href="/building-budget">How the check works <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article>
+        <p class="marker">Client research · Keynote Learning</p>
+        <h3>Which parents should we reach?</h3>
+        <p>For a Singapore tuition centre, I surveyed 300 screened parents to find out what would set the centre apart.</p>
+        <blockquote>“He came back with a positioning line we could put on our materials, plus who to prioritise, what to stop saying, and the risks to watch. What stood out for us during the whole process was how invested he was in making sure we got something out of it.”</blockquote>
+        <p class="credit">Justin, co-founder of Keynote Learning</p>
+        <a class="plain" href="/nigel/#p1">See the research method <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap pair process" id="how" aria-labelledby="approach">
+    <div><p class="marker">Free first conversation</p><h2 id="approach">Walk me through your last job.</h2>
+      <p>Give me 45 minutes on a call or over kopi. Show me one job that kept you late, with customer details covered. A rough example is fine.</p>
+      <a class="plain" href="#contact">Talk to Nigel <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <ol>
+      <li><h3>The first conversation</h3><p>We’ll trace one job from the first message to payment. You’ll leave knowing which step I’d change first and what you could try yourself.</p></li>
+      <li><h3>Is it worth paying for?</h3><p>If a change looks like more trouble than it’s worth, I’ll say so. If you want me to build it, you’ll get a fixed fee, timeline and any software costs in writing before you decide. No retainer.</p></li>
+      <li><h3>Checking the result</h3><p>I’ll set it up and time the job with your team before and after, including checks. You keep the setup and instructions. Quotes and payments stay under your control.</p>
+        <details class="lesson">
+          <summary>Why I time the checks too</summary>
+          <p>I put eight mistakes in a set of sample survey results to test a tool I’d built for reports. I ran two AI reviews, one with the tool and one without. Both caught all eight. My tool took 87 seconds longer.</p>
+          <p>I dropped the slower approach. I’d want the same test for any change to your business.</p>
+          <a class="plain" href="/building-layer">Read the experiment <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+      </li>
+    </ol>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="contact-title">
+    <div class="wrap pair">
+      <div><p class="marker">Free 45-minute call or kopi in Singapore</p>
+      <h2 id="contact-title">What would you like to get off your plate?</h2>
+      <p>Send me a line about it. I’ll reply to arrange a time to walk through your example and suggest a first step.</p>
+      <p class="prompt" id="prompt">For example, “Every Friday I copy orders from WhatsApp into two different spreadsheets.”</p>
+      </div><div class="write">
+      <label class="js" for="draft">Your message to Nigel</label>
+      <p class="hint">Please leave out names and customer details.</p>
+      <textarea class="js" id="draft" maxlength="650" rows="5" placeholder="Hi Nigel, could we look at…"></textarea>
+      <div class="actions"><a class="btn light" id="email" href="mailto:nigel@halfspaces.co?subject=Halfspaces%20enquiry">Open email app <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
+        <button type="button" class="plain js" id="copy">Copy message</button></div>
+      <p class="notice js" id="notice" role="status">You review and send it in your email app.</p>
+      <div class="address"><a href="mailto:nigel@halfspaces.co">nigel@halfspaces.co</a>
+        <button type="button" class="js" id="address-copy">Copy address</button></div></div>
+    </div>
+  </section>
 </main>
-
-<footer>
-    <div class="wrap">
-        <p>Halfspaces Pte Ltd &middot; Singapore &middot; &copy; 2026</p>
-        <p><a href="/">Halfspaces home</a> &middot; <a href="/about/">About</a> &middot; <a href="/nigel/">Nigel&rsquo;s portfolio</a> &middot; <a href="/privacy/">Privacy</a></p>
-        <p>Named after the half-space in football: the channel between the centre and the wing, where the useful work happens.</p>
-        <p>&ldquo;Common sense, vigorously applied&rdquo; is a phrase attributed to Danaher.</p>
-    </div>
-</footer>
-
-<script>
-(function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var fill = document.getElementById('fill'), total = document.getElementById('total');
-    var goal = 60, shown = 0, fixed = {}, skipped = {}, room = '';
-    var moments = [].slice.call(document.querySelectorAll('.moment'));
-
-    function sum() { var s = 0; for (var k in fixed) s += fixed[k]; return s; }
-
-    function render() {
-        var n = sum(), from = shown; shown = n;
-        fill.style.width = Math.min(100, n / goal * 100) + '%';
-        if (reduce || from === n) total.textContent = n + ' min';
-        else {
-            var t0 = performance.now();
-            (function tick(t) {
-                var k = Math.min(1, (t - t0) / 600);
-                total.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))) + ' min';
-                if (k < 1) requestAnimationFrame(tick);
-            })(t0);
-        }
-        payoff();
-    }
-
-    // ~240 working days a year, 40-hour weeks: every 10 minutes a day is about one working week.
-    function weeks(n) {
-        var w = Math.round(n / 5) / 2, whole = Math.floor(w), words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-        if (w === 0.5) return 'half a working week';
-        if (w === 1) return 'a working week';
-        return (words[whole] || whole) + (w % 1 ? ' and a half' : '') + ' working weeks';
-    }
-
-    function payoff() {
-        var n = sum(), h = document.getElementById('payoff-h'), p = document.getElementById('payoff-p');
-        var allSkipped = Object.keys(skipped).length === moments.length;
-        if (allSkipped) {
-            h.textContent = 'None of these sound like your day? Good.';
-            p.textContent = 'There’s no template; tell us what happened on your last job, and the fix takes shape from there.';
-        } else if (n === 0) {
-            h.textContent = 'An hour a day is about six working weeks a year.';
-            p.textContent = 'Four examples from an ordinary day; yours will look different, which is why we start with questions.';
-        } else {
-            h.innerHTML = 'That’s <em>' + n + ' minutes</em> back in this example day; about ' + weeks(n) + ' a year.';
-            p.textContent = 'From ' + Object.keys(fixed).length + (Object.keys(fixed).length === 1 ? ' example above' : ' examples above') + '; yours will look different, which is why we start with questions.';
-        }
-        var picked = document.getElementById('picked');
-        picked.textContent = room ? (n ? n + ' minutes for ' + room + '. Let’s find yours.' : 'Good choice. Let’s find the time for ' + room + '.') : '';
-        var mail = document.getElementById('payoff-mail');
-        if (mail) {
-            var base = 'mailto:nigel@halfspaces.co?subject=Enquiry%20from%20halfspaces.co';
-            var labels = { m1: 'versioning quotes', m2: 'chasing suppliers', m3: 're-typing bookings', m4: 'late-night customer messages' };
-            var chosen = moments.filter(function (el) { return fixed[el.id]; }).map(function (el) { return labels[el.id]; });
-            var lines = [];
-            if (chosen.length) lines.push('The parts that sounded like my day: ' + chosen.join(', ') + '.');
-            if (room) lines.push('I\u2019d like to make room for ' + room + '.');
-            mail.href = lines.length ? base + '&body=' + encodeURIComponent('Hi Nigel,\n\n' + lines.join('\n') + '\n\nHere\u2019s what\u2019s eating my week:\n') : base;
-        }
-    }
-
-    moments.forEach(function (m) {
-        var min = +m.dataset.min, banner = m.querySelector('.banner'), device = m.querySelector('.device-wrap');
-        var fixBtn = m.querySelector('.fix'), again = m.querySelector('.again'), skip = m.querySelector('.skip'), undo = m.querySelector('.undo');
-
-        if (banner) {
-            var who = banner.querySelector('b'), text = banner.querySelector('p'), av = banner.querySelector('.av');
-            var whoAsk = who.innerHTML, avAsk = av.textContent;
-            new IntersectionObserver(function (e, o) {
-                if (e[0].isIntersecting) { setTimeout(function () { banner.classList.add('show'); }, reduce ? 0 : 500); o.disconnect(); }
-            }, { threshold: 0.4 }).observe(m);
-            m._fix = function () {
-                banner.classList.remove('show');
-                setTimeout(function () {
-                    text.innerHTML = banner.dataset.reply; who.innerHTML = 'You to Mrs Tan <small>sent</small>'; av.textContent = 'You';
-                    banner.classList.add('is-sent', 'show');
-                }, reduce ? 0 : 500);
-            };
-            m._reset = function () { text.textContent = banner.dataset.ask; who.innerHTML = whoAsk; av.textContent = avAsk; banner.classList.remove('is-sent'); banner.classList.add('show'); };
-        }
-
-        if (device) {
-            device.addEventListener('click', function () {
-                if (!m.classList.contains('done')) fixBtn.click();
-            });
-        }
-        fixBtn.addEventListener('click', function () {
-            m.classList.add('done');
-            if (m._fix) m._fix();
-            setTimeout(function () { fixed[m.id] = min; render(); }, reduce ? 0 : 850);
-            again.focus({ preventScroll: true });
-            var d = m.querySelector('.device-wrap').getBoundingClientRect();
-            if (d.top > innerHeight * 0.55) window.scrollBy({ top: d.top - 90, behavior: reduce ? 'auto' : 'smooth' });
-        });
-        again.addEventListener('click', function () {
-            m.classList.remove('done');
-            if (m._reset) m._reset();
-            delete fixed[m.id]; render();
-            fixBtn.focus({ preventScroll: true });
-        });
-        skip.addEventListener('click', function () {
-            m.classList.add('skipped'); skipped[m.id] = true; payoff();
-            undo.focus({ preventScroll: true });
-        });
-        undo.addEventListener('click', function () {
-            m.classList.remove('skipped'); delete skipped[m.id]; payoff();
-            fixBtn.focus({ preventScroll: true });
-        });
-    });
-
-    // On phones the meter rides along only while the moments and the payoff are on screen.
-    var meter = document.querySelector('.meter'), zoneA = document.querySelector('.moments'), zoneB = document.getElementById('payoff');
-    function meterOn() {
-        var a = zoneA.getBoundingClientRect(), b = zoneB.getBoundingClientRect();
-        meter.classList.toggle('on', a.top < innerHeight * 0.8 && b.bottom > 0);
-    }
-    addEventListener('scroll', meterOn, { passive: true }); addEventListener('resize', meterOn); meterOn();
-
-    [].forEach.call(document.querySelectorAll('input[name="room"]'), function (r) {
-        r.addEventListener('change', function () { room = r.value; payoff(); });
-    });
-
-    // Hero: the day's notifications arrive one by one, and the clock keeps up.
-    var notes = [].slice.call(document.querySelectorAll('.notes li')), clock = document.getElementById('clock');
-    if (reduce) notes.forEach(function (li) { li.classList.add('in'); });
-    else {
-        clock.textContent = '08:00';
-        notes.forEach(function (li, i) {
-            setTimeout(function () { clock.textContent = li.dataset.t; li.classList.add('in'); }, 500 + i * 650);
-        });
-    }
-})();
-</script>
+<footer><div class="wrap">
+  <span>© 2026 Halfspaces Pte Ltd, Singapore</span>
+  <nav aria-label="Footer"><a href="/about/">About</a><a href="/nigel/">Portfolio</a><a href="#contact">Contact</a><a href="/privacy/">Privacy</a><a href="#start">Back to top ↑</a></nav>
+</div></footer>
 </body>
 </html>
