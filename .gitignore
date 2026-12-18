@@ -51,3 +51,11 @@ node_modules/
 !assets/evening-home.jpg
 !assets/nigel-cream.jpg
 !assets/nigel-cream-small.jpg
+
+# Interactive apartment tour
+!assets/unit3d/
+assets/unit3d/*
+!assets/unit3d/*.webp
+!assets/unit3d/tour.css
+!assets/unit3d/tour.js
+!assets/unit3d/three-160.js
