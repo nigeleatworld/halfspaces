@@ -234,7 +234,7 @@ const mins = get('mins'), times = get('times'), after = get('after');
 const draft = get('draft'), email = get('email'), notice = get('notice');
 let edited = false;
 function buildEmail() {
-  const message = draft.value.trim() || 'Hi Nigel, could we arrange a free 45-minute call to look at one job?';
+  const message = draft.value.trim() || 'Hi Nigel, I’d like to chat about a job that takes too long.';
   email.href = 'mailto:nigel@halfspaces.co?subject=' + encodeURIComponent('Halfspaces enquiry') +
     '&body=' + encodeURIComponent(message);
   notice.textContent = '';
@@ -389,7 +389,7 @@ function prepareDraft(key, time) {
   if (!edited) {
     const job = ideas[key].job;
     draft.value = 'Hi Nigel, I’d like help with ' + job + '.' +
-      (time ? ' It takes about ' + time + ' a week.' : '') + ' Could we arrange a free 45-minute call?';
+      (time ? ' It takes about ' + time + ' a week.' : '') + ' Is this something you could help with?';
     get('prompt').textContent = ideas[key].ask;
     buildEmail();
   } else {
