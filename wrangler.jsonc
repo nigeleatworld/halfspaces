@@ -1,9 +1,25 @@
 {
   "name": "halfspaces",
+  "main": "worker/enquiry.mjs",
   "compatibility_date": "2026-07-03",
   "observability": { "enabled": true },
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
-  }
+  },
+  "send_email": [{
+    "name": "MAIL",
+    "allowed_destination_addresses": ["nigel@halfspaces.co"],
+    "allowed_sender_addresses": ["enquiries@notify.halfspaces.co"]
+  }],
+  "durable_objects": {
+    "bindings": [{ "name": "RECEIPTS", "class_name": "EnquiryReceipt" }]
+  },
+  "migrations": [{ "tag": "enquiry-v1", "new_sqlite_classes": ["EnquiryReceipt"] }],
+  "ratelimits": [{
+    "name": "ENQUIRY_LIMIT", "namespace_id": "224061",
+    "simple": { "limit": 6, "period": 60 }
+  }]
 }

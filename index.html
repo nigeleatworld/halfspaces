@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="/assets/unit3d/tour.css">
 <script type="module" src="/assets/unit3d/tour.js"></script>
 <script defer src="other-half.js"></script>
+<script defer src="enquiry.js"></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
@@ -218,7 +219,7 @@
           <span id="template-status" role="status"></span>
         </div>
         <a class="btn" id="discuss" href="#contact">Ask me about this task <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <p class="hint">Preview an email with the task and any weekly time you entered.</p>
+        <p class="hint">Edit the message before you send it. It includes your task and any weekly time you entered.</p>
       </div>
     </div>
   </section>
@@ -309,17 +310,34 @@
     <div class="wrap pair">
       <div><p class="marker">Free 45-minute call or kopi in Singapore</p>
       <h2 id="contact-title">What would you like to get off your plate?</h2>
-      <p>Send me a line about it. I’ll reply to arrange a time to walk through your example and suggest a first step.</p>
+      <p>Tell me about one job that takes too long. I’ll reply to arrange a time to walk through it with you.</p>
       <p class="prompt" id="prompt">For example, “Every Friday I copy orders from WhatsApp into two different spreadsheets.”</p>
-      </div><div class="write">
-      <label class="js" for="draft">Your message to Nigel</label>
-      <p class="hint">Please leave out names and customer details.</p>
-      <textarea class="js" id="draft" maxlength="650" rows="5" placeholder="Hi Nigel, could we look at…"></textarea>
-      <div class="actions"><a class="btn light" id="email" href="mailto:nigel@halfspaces.co?subject=Halfspaces%20enquiry">Open email app <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
-        <button type="button" class="plain js" id="copy">Copy message</button></div>
-      <p class="notice js" id="notice" role="status">You review and send it in your email app.</p>
-      <div class="address"><a href="mailto:nigel@halfspaces.co">nigel@halfspaces.co</a>
-        <button type="button" class="js" id="address-copy">Copy address</button></div></div>
+      </div>
+      <div class="write">
+        <form id="enquiry" action="/api/enquiry" method="post" hidden>
+          <label for="draft">Your message to Nigel</label>
+          <p class="hint" id="draft-hint">Please leave out customer names and private details.</p>
+          <textarea id="draft" maxlength="650" rows="4" required aria-describedby="draft-hint" placeholder="Hi Nigel, could we look at…"></textarea>
+          <label for="reply">Your email</label>
+          <input type="email" id="reply" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+          <label hidden>Leave this blank<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+          <label id="measure-option" hidden><input type="checkbox" id="measure">Let Google Ads use cookies to count this enquiry. Optional.</label>
+          <p class="hint" id="purpose">I’ll use your email to reply. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+          <div class="actions">
+            <button type="submit" id="send" class="btn light">Send to Nigel</button>
+            <button type="button" class="plain" id="copy">Copy message</button>
+          </div>
+          <p id="send-error" role="alert" tabindex="-1" hidden></p>
+        </form>
+        <section id="sent" tabindex="-1" hidden aria-labelledby="sent-title">
+          <h3 id="sent-title">Thanks for getting in touch.</h3>
+          <p>Your message is on its way. I’ll reply by email to arrange a time.</p>
+          <p class="hint" id="reference"></p>
+        </section>
+        <p class="notice" id="notice" role="status"></p>
+        <div class="address"><a id="email" href="mailto:nigel@halfspaces.co?subject=Halfspaces%20enquiry">nigel@halfspaces.co</a>
+          <button type="button" class="js" id="address-copy">Copy address</button></div>
+      </div>
     </div>
   </section>
 </main>
