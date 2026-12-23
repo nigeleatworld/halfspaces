@@ -90,7 +90,7 @@ export class EnquiryReceipt {
           new Promise(resolve => { timer = setTimeout(resolve, 10000); })
         ]);
         if (!result?.messageId) {
-          console.error('enquiry', 'no-confirmation', id.slice(0,8));
+          console.error('enquiry', 'no-confirmation');
           return reply(503, {uncertain: true});
         }
         stage = 'receipt-update';
@@ -99,7 +99,7 @@ export class EnquiryReceipt {
       } catch (err) {
         // Avoid logging error messages from the provider, which can include addresses.
         const code = /^E_[A-Z_]{1,48}$/.test(err?.code) ? err.code : 'unavailable';
-        console.error('enquiry', stage, code, id.slice(0,8));
+        console.error('enquiry', stage, code);
         return reply(503, {uncertain: true});
       } finally {
         clearTimeout(timer);
