@@ -22,7 +22,10 @@ const descriptions={
 const pitch={living:-.15,master:-.192,'level-2':-.31,'level-8':-.31};
 let library;
 function panorama(T,canvas,stage){
-  const renderer=new T.WebGLRenderer({canvas,antialias:true});
+  const options={antialias:true,alpha:true};
+  const context=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options);
+  if(!context)return null;
+  const renderer=new T.WebGLRenderer({canvas,context,antialias:true});
   renderer.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio)));
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(70,1,.1,20);
   const geo=new T.SphereGeometry(5,96,48);
@@ -94,6 +97,7 @@ function viewer(figure){
       const [T]=await Promise.all([library,pano.decode()]);
       if(id!==token)return;
       draw??=panorama(T,canvas,stage);
+      if(!draw)return; // Keep the selected still and hide rotation without WebGL.
       image=pano;
       render();
       nav.hidden=false;
