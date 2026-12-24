@@ -1,5 +1,5 @@
 const inbox = 'nigel@halfspaces.co';
-const sender = 'enquiries@notify.halfspaces.co';
+const sender = {name: 'Halfspaces website', email: 'enquiries@mail.halfspaces.co'};
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i;
 const address = /^[a-z\d!#$%&'*+/=?^_`{|}~.-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i;
 

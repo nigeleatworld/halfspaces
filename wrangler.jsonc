@@ -12,7 +12,7 @@
   "send_email": [{
     "name": "MAIL",
     "allowed_destination_addresses": ["nigel@halfspaces.co"],
-    "allowed_sender_addresses": ["enquiries@notify.halfspaces.co"]
+    "allowed_sender_addresses": ["enquiries@mail.halfspaces.co"]
   }],
   "durable_objects": {
     "bindings": [{ "name": "RECEIPTS", "class_name": "EnquiryReceipt" }]

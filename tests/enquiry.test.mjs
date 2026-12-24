@@ -93,7 +93,7 @@ test('independent enquiries keep distinct references and fixed recipients',async
   await post({...fields,id:crypto.randomUUID()});
   assert.equal(mail.length,2);
   assert.notEqual(mail[0].subject,mail[1].subject);
-  assert.ok(mail.every(m=>m.to==='nigel@halfspaces.co' && m.from==='enquiries@notify.halfspaces.co'));
+  assert.ok(mail.every(m=>m.to==='nigel@halfspaces.co' && m.from.email==='enquiries@mail.halfspaces.co' && m.from.name==='Halfspaces website'));
 });
 test('late mail acceptance after timeout is uncertain and never automatically resent',async t=>{
   t.mock.timers.enable({apis:['setTimeout']});
