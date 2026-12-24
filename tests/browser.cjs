@@ -31,6 +31,7 @@ async function start(engine,width,{mock=true,ads=false,old=false,js=true,query='
       if(!mock)return route.continue();
       if(state.mode==='offline')return route.abort();
       if(state.mode==='delay')await new Promise(resolve=>{state.finish=resolve;state.ready();});
+      if(state.mode==='closed')return route.fulfill({status:503,json:{closed:true}});
       if(state.mode==='bad')return route.fulfill({json:{accepted:true,id:'wrong'}});
       if(typeof state.mode==='number')return route.fulfill({status:state.mode,json:{uncertain:true}});
       return route.fulfill({json:{accepted:true,id:data.id}});
@@ -91,10 +92,11 @@ async function testAds(engine){
     if(checked){
       state.delayed=new Promise(resolve=>{state.ready=resolve;});
       await page.check('#measure');
-      for (const mode of [429,503,'bad','offline']){
+      for (const mode of [429,503,'closed','bad','offline']){
         state.mode=mode;
         await page.click('#send');
         await page.waitForSelector('#send-error');
+        if(mode==='closed')assert.match(await page.innerText('#send-error'),/can’t send messages right now/);
         assert.equal(await page.inputValue('#draft'),'Test only, not a lead.');
         assert.equal(await page.inputValue('#reply'),'example@example.invalid');
         assert.equal(tags.length,0);
@@ -110,7 +112,7 @@ async function testAds(engine){
       state.finish();
     }else await page.click('#send');
     await page.waitForSelector('#sent');
-    assert.equal(posts.length,checked?5:1);
+    assert.equal(posts.length,checked?6:1);
     assert.equal(new Set(posts.map(p=>p.id)).size,1);
     assert.deepEqual(Object.keys(posts[0]).sort(),['email','id','message','website']);
     const queue=await page.evaluate(()=>Array.from(window.dataLayer||[],it=>Array.from(it)));

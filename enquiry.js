@@ -90,6 +90,7 @@ const adsDestination = '';
     }
     if (response?.status === 429) return problem('Please wait a minute and try again, or email me below.');
     if (response?.status === 400) return problem('Check your email and message, or use the email link below.');
+    if (result?.closed) return problem('The form can’t send messages right now. Please email me below. Your draft is still here.');
     if (!response?.ok || result?.accepted !== true || result.id !== id) {
       return problem(result?.uncertain ? 'I couldn’t confirm your message went through. Please email me below. Your draft is still here.' :
         'I couldn’t tell whether your message went through. Try again or use the email link below. Your draft is still here.');

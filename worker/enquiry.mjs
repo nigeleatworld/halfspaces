@@ -63,6 +63,7 @@ export class EnquiryReceipt {
   }
 
   async fetch(request) {
+    if (new URL(request.url).pathname === '/count') return this.count();
     const body = await request.text();
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
     const digest = Array.from(new Uint8Array(hash)).join('.');
@@ -75,6 +76,18 @@ export class EnquiryReceipt {
         if (previous.accepted) return reply(200, {accepted: true, id});
         // A lost acknowledgement could mean mail already went out.
         return reply(503, {uncertain: true});
+      }
+      // The per-visitor limit is approximate. This count is exact and covers everyone.
+      try {
+        const day = 'day-' + new Date().toISOString().slice(0, 10);
+        const count = this.env.RECEIPTS.get(this.env.RECEIPTS.idFromName(day));
+        if (!(await count.fetch('https://receipt.internal/count', {method: 'POST'})).ok) {
+          console.error('enquiry', 'daily-limit');
+          return reply(503, {closed: true});
+        }
+      } catch {
+        console.error('enquiry', 'daily-count');
+        return reply(503, {closed: true});
       }
       await store.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
       await store.put('receipt', {digest, accepted: false});
@@ -104,6 +117,18 @@ export class EnquiryReceipt {
       } finally {
         clearTimeout(timer);
       }
+    });
+  }
+
+  // One instance per UTC day. Holds a number and nothing about the visitor.
+  async count() {
+    return this.ctx.blockConcurrencyWhile(async () => {
+      const store = this.ctx.storage;
+      const used = (await store.get('used')) || 0;
+      if (!(used < Number(this.env.DAILY_LIMIT))) return reply(429);
+      if (!used) await store.setAlarm(Date.now() + 48 * 60 * 60 * 1000);
+      await store.put('used', used + 1);
+      return reply(200);
     });
   }
 

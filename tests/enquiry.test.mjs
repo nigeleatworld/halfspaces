@@ -7,6 +7,7 @@ const fields = {id:crypto.randomUUID(), email:'team+orders@example.com', message
 function fixture(send = async () => ({messageId:'test'})) {
   const mail = [], receipts = new Map();
   const env = {
+    DAILY_LIMIT:20,
     MAIL:{send(m){ mail.push(m); return send(m); }},
     ENQUIRY_LIMIT:{limit: async () => ({success:true})},
     RECEIPTS:{
@@ -15,7 +16,7 @@ function fixture(send = async () => ({messageId:'test'})) {
         if (!receipts.has(id)) {
           let queue = Promise.resolve();
           const storage = {
-            async get(){ return this.data; }, async put(_,data){ this.data=data; },
+            async get(key){ return this.data?.[key]; }, async put(key,value){ this.data={...this.data,[key]:value}; },
             async setAlarm(t){ this.deadline=t; }, async deleteAll(){ delete this.data; }
           };
           const instance = new EnquiryReceipt({
@@ -49,7 +50,8 @@ test('simultaneous sends and lost-response retry share one accepted receipt',asy
   assert.ok(mail[0].text.includes(fields.message));
   assert.equal(mail[0].html,undefined);
   const {storage,instance}=receipts.get(fields.id);
-  assert.deepEqual(Object.keys(storage.data).sort(),['accepted','digest']);
+  assert.deepEqual(Object.keys(storage.data),['receipt']);
+  assert.deepEqual(Object.keys(storage.data.receipt).sort(),['accepted','digest']);
   assert.ok(Math.abs(storage.deadline-Date.now()-86400000)<2000);
   assert.equal((await post({...fields,message:'changed'})).status,409);
   assert.equal(mail.length,1);
@@ -109,4 +111,34 @@ test('late mail acceptance after timeout is uncertain and never automatically re
   accept({messageId:'late'});
   assert.equal((await post()).status,503);
   assert.equal(mail.length,1);
+});
+test('daily limit is exact under a burst, closes cleanly and keeps earlier receipts',async()=>{
+  const {env,post,mail,receipts}=fixture();
+  env.DAILY_LIMIT=3;
+  const ids=Array.from({length:12},()=>crypto.randomUUID());
+  const results=await Promise.all(ids.map(async id=>{const res=await post({...fields,id});return {id,status:res.status,body:await res.json()};}));
+  assert.equal(mail.length,3);
+  const refused=results.filter(r=>r.status!==200);
+  assert.equal(refused.length,9);
+  for(const r of refused){
+    assert.equal(r.status,503);
+    assert.deepEqual(r.body,{closed:true});
+    assert.equal(receipts.get(r.id).storage.data,undefined);
+  }
+  const accepted=results.find(r=>r.status===200);
+  assert.equal((await post({...fields,id:accepted.id})).status,200);
+  assert.equal(mail.length,3);
+  const day=[...receipts.keys()].find(k=>k.startsWith('day-'));
+  assert.deepEqual(receipts.get(day).storage.data,{used:3});
+});
+test('a retry does not use up the daily limit and a missing limit fails closed',async()=>{
+  const one=fixture(); one.env.DAILY_LIMIT=2;
+  for(let n=0;n<4;n++) assert.equal((await one.post()).status,200);
+  assert.equal((await one.post({...fields,id:crypto.randomUUID()})).status,200);
+  assert.equal(one.mail.length,2);
+  const none=fixture(); delete none.env.DAILY_LIMIT;
+  const res=await none.post();
+  assert.equal(res.status,503);
+  assert.deepEqual(await res.json(),{closed:true});
+  assert.equal(none.mail.length,0);
 });
