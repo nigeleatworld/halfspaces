@@ -59,3 +59,7 @@ assets/unit3d/*
 !assets/unit3d/tour.css
 !assets/unit3d/tour.js
 !assets/unit3d/three-160.js
+
+# Worker development only
+.dev.vars*
+.env*

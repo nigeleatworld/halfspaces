@@ -237,7 +237,7 @@ function buildEmail() {
   const message = draft.value.trim() || 'Hi Nigel, I’d like to chat about a job that takes too long.';
   email.href = 'mailto:nigel@halfspaces.co?subject=' + encodeURIComponent('Halfspaces enquiry') +
     '&body=' + encodeURIComponent(message);
-  notice.textContent = 'You review and send it in your email app.';
+  notice.textContent = '';
 }
 let announceTimer;
 function durationParts(total) {
@@ -298,7 +298,7 @@ function estimate() {
   if (!edited) prepareDraft(task, time);
   return time;
 }
-// Keep optional timings separate for each task. Nothing leaves the page.
+// Keep optional timings separate for each task. Only the text a visitor chooses to send accompanies an enquiry.
 const timings = new Map();
 function chooseTask(next) {
   if (task === next) return;
@@ -325,7 +325,7 @@ function chooseTask(next) {
   [mins.value, times.value, after.value, get('compare').open] = timings.get(task) || ['', '', '', false];
   get('takeaway').textContent = 'Free ' + idea.kind.toLowerCase() + ' template ↓';
   get('prompt').textContent = idea.ask;
-  if (edited) notice.textContent = 'Your edits are still here. Check the task before you send.';
+  if (edited && !draft.disabled) notice.textContent = 'Your edits are still here. Check the task before you send.';
   estimate();
 }
 const routes = [...document.querySelectorAll('[data-route]')];
@@ -380,10 +380,12 @@ get('copy-template').onclick = async () => {
 document.querySelectorAll('a[href="#contact"]').forEach(link => {
   link.addEventListener('click', () => {
     if (task) estimate();
-    draft.focus({preventScroll:true});
+    const target = !get('sent').hidden ? get('sent') : get('enquiry').hidden ? email : draft;
+    target.focus({preventScroll:true});
   });
 });
 function prepareDraft(key, time) {
+  if (draft.disabled || !get('sent').hidden) return;
   if (!edited) {
     const job = ideas[key].job;
     draft.value = 'Hi Nigel, I’d like help with ' + job + '.' +

@@ -127,7 +127,8 @@ input{margin-top:.45em;font-weight:500}
 
 .close{background:var(--chalk)}
 .close .actions{margin-top:1.3em;gap:1em}
-.close .notice{font-size:.9em;min-height:1.65em;margin-top:1em}
+.close .notice{font-size:.9em;margin-top:1em}
+.close .notice:empty{margin:0}
 .close textarea{resize:vertical;display:block}
 .close label{margin-top:0}
 .close .btn:focus-visible{outline-color:#993819}
@@ -237,7 +238,29 @@ body:not(.ready) .close textarea,body:not(.ready) .write .hint{display:none}
 .hint{margin-top:.7em}
 .close{background:var(--paper)}
 .prompt{border-left:3px solid var(--orange);padding-left:1em;white-space:pre-line}
-.write textarea{background:#fff}
+.write input,.write textarea{background:#fff;margin-top:0}
+.write [hidden]{display:none!important}
+.write #enquiry label[for="reply"]{margin-top:1em}
+.write #purpose{margin:.7em 0 0}
+.write a{text-decoration:underline;text-underline-offset:4px}
+.write #measure-option{display:flex;gap:.65em;align-items:flex-start;padding:.85em 0 0;cursor:pointer;font-weight:500}
+.write #measure{flex:none;width:20px;height:20px;margin:.15em 0 0;accent-color:var(--pitch)}
+.write #send-error{margin:1em 0 0;color:#8e2714;font-weight:700}
+.write [aria-invalid="true"]{border-color:#8e2714}
+.write #sent{border-left:4px solid var(--pitch);padding:.5em 0 .5em 1.25em}
+.write #send[aria-disabled="true"]{background:var(--line);cursor:wait;transform:none}
+.write .address{border-top:1px solid var(--line);padding-top:.8em;font-size:max(15px,.91em)}
+.write textarea::placeholder{color:#546259}
+.write .actions{margin-top:1em}
+.close .write{min-width:0}
+@media(max-width:700px){
+  .close .wrap.pair{gap:1.5em;padding-block:42px}
+  .close .prompt{font-size:15px;line-height:1.45;padding-left:.8em;margin-top:.75em}
+  .close h2+p{margin-top:.7em}
+  .close h2{font-size:clamp(32px,8.8vw,40px)}
+  .close .write textarea,.close .write input[type="email"]{padding:.72em}
+  .close .write .address{gap:0 16px;justify-content:space-between}
+}
 .write .hint{margin:.25em 0 .65em}
 .sheet .sample.columns{display:flex;flex-wrap:wrap;gap:1px;padding:1px;background:var(--line);border:0;white-space:normal}
 .columns span{padding:.4em .6em;flex-grow:1;font-size:max(14px,.88em);background:var(--chalk)}
