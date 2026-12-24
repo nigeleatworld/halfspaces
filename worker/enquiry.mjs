@@ -4,7 +4,7 @@ const uuid = /^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i
 const address = /^[a-z\d!#$%&'*+/=?^_`{|}~.-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i;
 
 function reply(status, fields = {}) {
-  return Response.json(fields, {status, headers: {'Cache-Control': 'no-store'}});
+  return Response.json(fields, {status, headers: {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}});
 }
 
 async function readEnquiry(request) {

@@ -136,9 +136,12 @@ test('a retry does not use up the daily limit and a missing limit fails closed',
   for(let n=0;n<4;n++) assert.equal((await one.post()).status,200);
   assert.equal((await one.post({...fields,id:crypto.randomUUID()})).status,200);
   assert.equal(one.mail.length,2);
-  const none=fixture(); delete none.env.DAILY_LIMIT;
-  const res=await none.post();
-  assert.equal(res.status,503);
-  assert.deepEqual(await res.json(),{closed:true});
-  assert.equal(none.mail.length,0);
+  for(const limit of [undefined,0,'0','']){
+    const off=fixture(); off.env.DAILY_LIMIT=limit;
+    const res=await off.post();
+    assert.equal(res.status,503);
+    assert.equal(res.headers.get('x-content-type-options'),'nosniff');
+    assert.deepEqual(await res.json(),{closed:true});
+    assert.equal(off.mail.length,0);
+  }
 });

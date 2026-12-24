@@ -1,4 +1,4 @@
-// Leave empty until the website conversion action has been verified in Ads.
+// Leave empty until the conversion action is verified in Ads and privacy/index.html describes it.
 const adsDestination = '';
 
 (() => {
@@ -66,7 +66,7 @@ const adsDestination = '';
       return problem('Enter an email address where I can reach you.', replyTo);
     }
     if (!attempt || attempt.message !== message || attempt.email !== emailAddress) {
-      attempt = {id:crypto.randomUUID(), email:emailAddress, message, website:get('website').value};
+      attempt = {id:crypto.randomUUID(), email:emailAddress, message, website:get('leave-blank').value};
     }
     const {id} = attempt;
     const consent = offerMeasurement && measure.checked;
